@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Triumph Merchandise &amp; Accessories | For the Ride</title>
+  <meta name="description" content="Explore Triumph's authentic collection of leather riding jackets, helmets, touring boots, and customized aluminum parts.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .merch-wrapper {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 120px 20px 80px;
+      position: relative;
+      z-index: 10;
+    }
+    
+    .merch-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 40px;
+    }
+    
+    .merch-card {
+      background: var(--color-bg-panel);
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100%;
+      transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    }
+    
+    .merch-card:hover {
+      border-color: var(--theme-accent);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+    }
+    
+    .merch-img-holder {
+      background: rgba(255, 255, 255, 0.01);
+      border-radius: 10px;
+      height: 200px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin-bottom: 15px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.02);
+    }
+    
+    .merch-img {
+      max-width: 80%;
+      max-height: 80%;
+      object-fit: contain;
+      filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.4));
+      transition: transform 0.5s;
+    }
+    
+    .merch-card:hover .merch-img {
+      transform: scale(1.05);
+    }
+    
+    .merch-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: #fff;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    
+    .merch-desc {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      font-weight: 300;
+      margin-bottom: 15px;
+      line-height: 1.4;
+    }
+    
+    .merch-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: auto;
+      border-top: 1px solid rgba(255, 255, 255, 0.04);
+      padding-top: 15px;
+    }
+    
+    .merch-price {
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      color: var(--color-gold);
+      font-weight: 600;
+    }
+    
+    .btn-add-cart {
+      background: transparent;
+      border: 1px solid var(--color-gold);
+      color: var(--color-gold);
+      padding: 8px 16px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: var(--font-ui);
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+      transition: all 0.3s;
+    }
+    
+    .btn-add-cart:hover {
+      background: var(--color-gold);
+      color: #000;
+    }
+    
+    /* Cart Modal Details */
+    .cart-badge {
+      background: var(--color-gold);
+      color: #000;
+      font-size: 0.7rem;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 10px;
+      position: absolute;
+      top: -5px;
+      right: -12px;
+    }
+    
+    .cart-summary-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      padding-bottom: 8px;
+    }
+  </style>
+</head>
+<body class="loading">
+
+  <!-- Minimalist Brand Preloader -->
+  <div id="preloader">
+    <div class="preloader-brand">GEAR</div>
+  </div>
+
+  <!-- Drifting Ambient Highlights -->
+  <div class="ambient-glows">
+    <div class="glow-circle"></div>
+    <div class="glow-circle"></div>
+  </div>
+
+  <!-- Floating Navigation -->
+  <header>
+    <a href="index.html" class="triumph-logo">TRIUMPH<span>.</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="motorcycles.html">Showroom</a>
+      <a href="merchandise.html" class="active">Gear &amp; Accessories</a>
+      <a href="login.html">Console</a>
+    </nav>
+    <a href="#" class="nav-cta" id="cart-nav-trigger" style="position: relative;">
+      Shopping Cart
+      <span class="cart-badge" id="cart-count">0</span>
+    </a>
+  </header>
+
+  <div class="merch-wrapper">
+    <div class="compare-header">
+      <div>
+        <span class="section-tag">[ Apparel &amp; Extras ]</span>
+        <h2 class="section-title" style="margin: 0;">Genuine <span>Collection</span></h2>
+        <p class="section-desc" style="margin: 5px 0 0;">Add styling and protection with authentic riding jackets, carbon fiber modular helmets, and bolt-on aluminum accessories.</p>
+      </div>
+      
+      <!-- Filters -->
+      <div class="filter-tabs" style="margin-top: 10px;">
+        <button class="filter-btn active" data-cat="all">All Items</button>
+        <button class="filter-btn" data-cat="riding">Riding Gear</button>
+        <button class="filter-btn" data-cat="helmet">Helmets</button>
+        <button class="filter-btn" data-cat="parts">Bike Accessories</button>
+      </div>
+    </div>
+
+    <!-- MERCHANDISE CARDS GRID -->
+    <div class="merch-grid" id="merch-items-grid">
+      <!-- Loaded dynamically via script -->
+    </div>
+  </div>
+
+  <!-- CART OVERLAY MODAL -->
+  <div class="modal-overlay" id="cart-modal">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="close-cart">&times;</button>
+      <h3 class="modal-title">Shopping Bag</h3>
+      <p class="modal-sub">Review accessories and gear selections.</p>
+      
+      <div id="cart-contents" style="max-height: 250px; overflow-y: auto; margin: 20px 0;">
+        <div class="empty-compare-state" style="padding: 20px 0;">Your shopping bag is empty.</div>
+      </div>
+      
+      <div style="border-top: 1px solid rgba(255, 255, 255, 0.05); padding-top: 15px; margin-bottom: 20px;">
+        <div style="display: flex; justify-content: space-between; font-weight: 500; font-size: 1.1rem;">
+          <span>Estimated Total</span>
+          <span style="color: var(--color-gold);" id="cart-total">₹ 0</span>
+        </div>
+      </div>
+
+      <button class="btn-luxury solid" id="btn-checkout" style="width: 100%; border: none;">Request Order Quote</button>
+      
+      <div class="modal-success-msg" id="cart-success-msg">
+        <h4>Order Quote Requested!</h4>
+        <p>A dealership consultant will contact you with dealer-fit pricing and availability logs.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Fade out preloader
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const preloader = document.getElementById('preloader');
+        preloader.classList.add('fade-out');
+        document.body.classList.remove('loading');
+      }, 800);
+    });
+
+    const products = [
+      { id: 'jacket-triple', name: 'Triple Mesh Riding Jacket', cat: 'riding', price: 18990, img: 'triumph_street_triple.png', desc: 'Heavy-duty D3O armor protection, high breathability mesh, and sleek leather inserts.' },
+      { id: 'helmet-bonnie', name: 'Bonneville Bubble Helmet', cat: 'helmet', price: 12490, img: 'triumph_bonneville_bobber.png', desc: 'Retro fiberglass composite shell, genuine leather liner, and clear bubble visor.' },
+      { id: 'boots-gt', name: 'Adventure Gore-Tex Boots', cat: 'riding', price: 22500, img: 'triumph_tiger_twelve.png', desc: 'Waterproof Gore-Tex lining, steel shank protection, and dual buckle closures.' },
+      { id: 'plate-400', name: 'Speed 400 Sump Bash Plate', cat: 'parts', price: 4500, img: 'triumph_speed_400.png', desc: 'Heavy-duty brushed aluminum guard protecting the header pipe and engine sump.' },
+      { id: 'exhaust-arrow', name: 'Arrow Carbon Slip-On Silencer', cat: 'parts', price: 48000, img: 'triumph_trident_660.png', desc: 'Track-grade carbon fiber bodywork, weight reduction, and optimized triple cylinder roar.' },
+      { id: 'bag-canvas', name: 'Bonneville Canvas Saddlebag', cat: 'parts', price: 15900, img: 'triumph_bonneville_bobber.png', desc: 'Military-grade waxed canvas bags with quick-release mounting straps.' },
+      { id: 'screen-tiger', name: 'Tiger Touring Screen Adjuster', cat: 'parts', price: 7800, img: 'triumph_tiger_twelve.png', desc: 'High touring windscreen reducing helmet buffeting on high-speed cruise lanes.' },
+      { id: 'mirrors-trident', name: 'Trident Bar-End CNC Mirrors', cat: 'parts', price: 6200, img: 'triumph_trident_660.png', desc: 'Minimalist round profile CNC-machined bar-end mirrors with anti-glare glass.' }
+    ];
+
+    let cart = [];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts('all');
+      setupCartListeners();
+    });
+
+    // Render cards
+    function renderProducts(category) {
+      const grid = document.getElementById('merch-items-grid');
+      grid.innerHTML = '';
+      
+      const filtered = category === 'all' ? products : products.filter(p => p.cat === category);
+      
+      filtered.forEach(p => {
+        const card = document.createElement('div');
+        card.className = 'merch-card';
+        card.innerHTML = `
+          <div class="merch-img-holder">
+            <img src="${p.img}" alt="${p.name}" class="merch-img">
+          </div>
+          <div>
+            <h3 class="merch-title">${p.name}</h3>
+            <p class="merch-desc">${p.desc}</p>
+          </div>
+          <div class="merch-meta">
+            <span class="merch-price">₹ ${p.price.toLocaleString('en-IN')}</span>
+            <button class="btn-add-cart" data-id="${p.id}">Add to Bag</button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+
+      // Handle card add triggers
+      document.querySelectorAll('.btn-add-cart').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          const p = products.find(prod => prod.id === id);
+          if (p) {
+            cart.push(p);
+            updateCartBadge();
+            animateBagIndicator();
+          }
+        });
+      });
+    }
+
+    // Filter clicks
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        renderProducts(btn.dataset.cat);
+      });
+    });
+
+    // Cart overlay UI logic
+    function setupCartListeners() {
+      const modal = document.getElementById('cart-modal');
+      const trigger = document.getElementById('cart-nav-trigger');
+      const closeBtn = document.getElementById('close-cart');
+      const checkoutBtn = document.getElementById('btn-checkout');
+      const successMsg = document.getElementById('cart-success-msg');
+
+      trigger.addEventListener('click', (e) => {
+        e.preventDefault();
+        renderCartSummary();
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      });
+
+      closeBtn.addEventListener('click', () => closeModal());
+      
+      window.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal();
+      });
+
+      function closeModal() {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+        setTimeout(() => {
+          successMsg.classList.remove('active');
+          checkoutBtn.style.display = 'block';
+        }, 500);
+      }
+
+      checkoutBtn.addEventListener('click', () => {
+        if (cart.length === 0) {
+          alert('Add items to your bag before checking out.');
+          return;
+        }
+        
+        checkoutBtn.style.display = 'none';
+        successMsg.classList.add('active');
+        
+        setTimeout(() => {
+          cart = [];
+          updateCartBadge();
+          closeModal();
+        }, 3000);
+      });
+    }
+
+    function renderCartSummary() {
+      const list = document.getElementById('cart-contents');
+      const totalSpan = document.getElementById('cart-total');
+      
+      list.innerHTML = '';
+      
+      if (cart.length === 0) {
+        list.innerHTML = `<div class="empty-compare-state" style="padding: 20px 0;">Your shopping bag is empty.</div>`;
+        totalSpan.textContent = '₹ 0';
+        return;
+      }
+
+      let total = 0;
+      cart.forEach((item, index) => {
+        total += item.price;
+        const div = document.createElement('div');
+        div.className = 'cart-summary-item';
+        div.innerHTML = `
+          <div>
+            <div style="font-weight: 500; color: #fff; font-size: 0.9rem;">${item.name}</div>
+            <div style="font-size: 0.75rem; color: var(--color-text-muted);">${item.cat}</div>
+          </div>
+          <div style="display: flex; align-items: center; gap: 15px;">
+            <span style="font-weight: 600; color: var(--color-gold); font-size: 0.9rem;">₹ ${item.price.toLocaleString('en-IN')}</span>
+            <button class="remove-compare-btn" style="color: #e74c3c; padding: 0; margin: 0;" onclick="removeCartItem(${index})">&times;</button>
+          </div>
+        `;
+        list.appendChild(div);
+      });
+
+      totalSpan.textContent = `₹ ${total.toLocaleString('en-IN')}`;
+    }
+
+    window.removeCartItem = function(index) {
+      cart.splice(index, 1);
+      updateCartBadge();
+      renderCartSummary();
+    };
+
+    function updateCartBadge() {
+      document.getElementById('cart-count').textContent = cart.length;
+    }
+
+    function animateBagIndicator() {
+      const badge = document.getElementById('cart-count');
+      badge.style.transform = 'scale(1.4)';
+      setTimeout(() => {
+        badge.style.transform = 'scale(1)';
+      }, 200);
+    }
+  </script>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <div class="mobile-bottom-nav">
+    <a href="index.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <span>Home</span>
+    </a>
+    <a href="motorcycles.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+      <span>Showroom</span>
+    </a>
+    <a href="quiz.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      <span>Matcher</span>
+    </a>
+    <a href="merchandise.html" class="mobile-nav-item active">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+      <span>Gear</span>
+    </a>
+    <a href="login.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <span>Console</span>
+    </a>
+  </div>
+
+  <script src="app-chatbot.js"></script>
+</body>
+</html>

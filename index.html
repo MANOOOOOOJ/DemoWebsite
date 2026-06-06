@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Triumph Motorcycles | For the Ride</title>
+  <meta name="description" content="Experience the modern elegance of Triumph Motorcycles. Explore our showroom configurators, browse the latest model line-ups, and configure your ride in a premium dark mode.">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="manifest" href="manifest.json">
+  <!-- Premium UI Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body class="loading">
+
+  <!-- Minimalist Brand Preloader -->
+  <div id="preloader">
+    <div class="preloader-brand">TRIUMPH</div>
+  </div>
+
+  <!-- Drifting Ambient Highlights -->
+  <div class="ambient-glows">
+    <div class="glow-circle"></div>
+    <div class="glow-circle"></div>
+  </div>
+
+  <!-- Floating Navigation -->
+  <header>
+    <a href="index.html" class="triumph-logo">TRIUMPH<span>.</span></a>
+    <nav>
+      <a href="index.html" class="active">Home</a>
+      <a href="motorcycles.html">Showroom</a>
+      <a href="quiz.html">Ride Matcher</a>
+      <a href="merchandise.html">Gear &amp; Parts</a>
+      <a href="login.html">Console</a>
+    </nav>
+    <a href="#" class="nav-cta" id="global-book-btn">Book Now</a>
+  </header>
+
+  <!-- Hero Cinematic Slideshow Section -->
+  <section id="hero">
+    <div class="hero-slideshow" id="hero-slider">
+      
+      <!-- Slide 1: Tiger Desert & Alpine -->
+      <div class="hero-slide active" data-index="0">
+        <div class="slide-bg" style="background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('triumph_tiger_twelve.png'); background-position: right 10% center; background-size: contain; background-repeat: no-repeat; background-color: #070708;"></div>
+        <div class="hero-content">
+          <span class="section-tag">New Releases</span>
+          <h1 class="hero-title">Tiger Desert &<br><span>Alpine Editions</span></h1>
+          <p class="hero-desc">Built for every adventure. Equipped with advanced chassis tech, long-travel active suspension, and triple engine torque optimized for the road and beyond.</p>
+          <div class="hero-actions">
+            <a href="bike-details.html?model=tiger-1200" class="btn-luxury solid">View Specifications</a>
+            <a href="motorcycles.html" class="btn-luxury outline">Discover More</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2: Modern Classics -->
+      <div class="hero-slide" data-index="1">
+        <div class="slide-bg" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('triumph_street_triple.png'); background-position: right 10% center; background-size: contain; background-repeat: no-repeat; background-color: #070708;"></div>
+        <div class="hero-content">
+          <span class="section-tag">True Originals</span>
+          <h1 class="hero-title">NEW MODERN<br><span>CLASSICS</span></h1>
+          <p class="hero-desc">Engineered elegance meets authentic human artistry. Discover the legendary Bonneville heritage updated with cutting-edge electronics and classic style.</p>
+          <div class="hero-actions">
+            <a href="bike-details.html?model=street-triple-765" class="btn-luxury solid">Configure Ride</a>
+            <a href="motorcycles.html" class="btn-luxury outline">Explore Heritage</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 3: Tracker 400 -->
+      <div class="hero-slide" data-index="2">
+        <div class="slide-bg" style="background-image: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('triumph_rocket_three.png'); background-position: right 10% center; background-size: contain; background-repeat: no-repeat; background-color: #070708;"></div>
+        <div class="hero-content">
+          <span class="section-tag">Stripped Back Bold</span>
+          <h1 class="hero-title">TRACKER 400<br><span>Racer Attitude</span></h1>
+          <p class="hero-desc">Flat track racing styling. Light, agile, and packing single-cylinder character designed to handle city street grids and gravel trails alike.</p>
+          <div class="hero-actions">
+            <a href="bike-details.html?model=rocket-3-r" class="btn-luxury solid">Book Ride</a>
+            <a href="motorcycles.html" class="btn-luxury outline">View Gallery</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Aerodynamic Flow Graphics Overlay -->
+    <div class="hero-canvas-overlay">
+      <canvas id="hero-canvas"></canvas>
+    </div>
+
+    <!-- Slideshow indicators -->
+    <div class="slide-indicators">
+      <div class="indicator active" data-slide="0"><div class="indicator-fill"></div></div>
+      <div class="indicator" data-slide="1"><div class="indicator-fill"></div></div>
+      <div class="indicator" data-slide="2"><div class="indicator-fill"></div></div>
+    </div>
+  </section>
+
+  <!-- Quick Action Links Bar -->
+  <section class="quick-ctas" style="min-height: auto; padding: 40px 8%;">
+    <a href="#" class="cta-item" id="quick-enquire-btn">
+      <div class="cta-icon-box">
+        <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+      </div>
+      <div class="cta-text">
+        <span class="cta-title">Enquire Now</span>
+        <span class="cta-sub">Request pricing details</span>
+      </div>
+    </a>
+
+    <a href="#" class="cta-item" id="quick-book-btn">
+      <div class="cta-icon-box">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+      </div>
+      <div class="cta-text">
+        <span class="cta-title">Book Test Ride</span>
+        <span class="cta-sub">Locate your nearest dealer</span>
+      </div>
+    </a>
+
+    <a href="#" class="cta-item">
+      <div class="cta-icon-box">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+      </div>
+      <div class="cta-text">
+        <span class="cta-title">WhatsApp Connect</span>
+        <span class="cta-sub">Chat live with consultants</span>
+      </div>
+    </a>
+  </section>
+
+  <!-- Modern Showroom Configurator -->
+  <section id="showroom" class="reveal-hidden">
+    <div class="section-header">
+      <span class="section-tag">[ Showroom ]</span>
+      <h2 class="section-title">The Masterful Collection</h2>
+      <p class="section-desc">Experience our signature models. Switch between categories, select underglow finishes, and view precision technical ratings in real-time.</p>
+    </div>
+
+    <div class="showroom-grid">
+      
+      <div class="showroom-visuals">
+        <div class="showroom-underglow" id="glow-light"></div>
+        <img src="triumph_street_triple.png" alt="Triumph Superbike" class="showroom-img" id="display-bike-img">
+      </div>
+
+      <div class="showroom-controls">
+        <div class="bike-selector-deck" style="max-height: 400px; overflow-y: auto; padding-right: 8px;">
+          <button class="selector-tab active" data-bike="street">
+            <h4 class="selector-title">Street Triple 765</h4>
+            <span class="selector-sub">Roadster / Race Bred</span>
+          </button>
+          
+          <button class="selector-tab" data-bike="rocket">
+            <h4 class="selector-title">Rocket 3 R</h4>
+            <span class="selector-sub">Muscle Cruiser / 2500cc</span>
+          </button>
+
+          <button class="selector-tab" data-bike="tiger">
+            <h4 class="selector-title">Tiger 1200 Rally</h4>
+            <span class="selector-sub">Adventure / Dual-Purpose</span>
+          </button>
+
+          <button class="selector-tab" data-bike="speed">
+            <h4 class="selector-title">Speed 400</h4>
+            <span class="selector-sub">Modern Classic / TR-Series</span>
+          </button>
+
+          <button class="selector-tab" data-bike="trident">
+            <h4 class="selector-title">Trident 660</h4>
+            <span class="selector-sub">Midweight Roadster / Triple</span>
+          </button>
+
+          <button class="selector-tab" data-bike="bobber">
+            <h4 class="selector-title">Bonneville Bobber</h4>
+            <span class="selector-sub">Custom Cruiser / 1200cc</span>
+          </button>
+        </div>
+
+        <div class="swatch-group">
+          <span class="swatch-label">Choose Studio Light</span>
+          <div class="swatch-picker">
+            <div class="swatch swatch-gold active" data-color="gold"></div>
+            <div class="swatch swatch-platinum" data-color="platinum"></div>
+            <div class="swatch swatch-titanium" data-color="titanium"></div>
+          </div>
+        </div>
+
+        <div class="specs-overview">
+          <div class="spec-meter">
+            <span class="spec-meter-val" id="spec-hp" data-target="130">0</span>
+            <span class="spec-meter-label">Peak PS</span>
+          </div>
+          <div class="spec-meter">
+            <span class="spec-meter-val" id="spec-torque" data-target="80">0</span>
+            <span class="spec-meter-label">Torque Nm</span>
+          </div>
+          <div class="spec-meter">
+            <span class="spec-meter-val" id="spec-weight" data-target="188">0</span>
+            <span class="spec-meter-label">Wet KG</span>
+          </div>
+        </div>
+
+        <div>
+          <a href="bike-details.html?model=street-triple-765" class="btn-luxury solid" id="config-specs-btn" style="padding: 14px 30px;">View Specifications</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3D Holographic Showcase Section -->
+  <section id="showcase-3d" class="reveal-hidden" style="min-height: 80vh;">
+    <div class="section-header">
+      <span class="section-tag">[ Interactive 3D Model ]</span>
+      <h2 class="section-title">The Chassis <span>Blueprint</span></h2>
+      <p class="section-desc">Drag your mouse to rotate the interactive 3D particle wireframe. An abstract mathematical projection of our signature chassis engineering.</p>
+    </div>
+    <div style="position: relative; width: 100%; height: 500px; border: 1px solid var(--color-border); border-radius: 20px; overflow: hidden; background: rgba(0,0,0,0.3);">
+      <div id="three-canvas-container" style="width: 100%; height: 100%;"></div>
+      <div style="position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); font-size: 0.75rem; color: var(--color-gold); letter-spacing: 2px; text-transform: uppercase; pointer-events: none;">
+        Drag to Rotate / Scroll to Zoom
+      </div>
+    </div>
+  </section>
+
+  <!-- Dealership Locator Section -->
+  <section id="dealerships" class="reveal-hidden">
+    <div class="section-header">
+      <span class="section-tag">[ Dealership Network ]</span>
+      <h2 class="section-title">Locate Your <span>Experience</span></h2>
+      <p class="section-desc">Find your closest official Triumph dealer, view opening hours, and locate direct coordinates.</p>
+    </div>
+    
+    <div class="showroom-grid">
+      <div>
+        <div class="form-group">
+          <label class="form-label" for="dealer-city-select">Select Dealer Region</label>
+          <select class="form-input" id="dealer-city-select" style="background: rgba(13,13,15,0.8); border-color: var(--color-border); max-height: 200px; overflow-y: auto;">
+            <optgroup label="Andhra Pradesh">
+              <option value="guntur">Guntur</option>
+              <option value="vijayawada">Vijayawada</option>
+              <option value="visakhapatnam">Visakhapatnam</option>
+            </optgroup>
+            <optgroup label="Chandigarh">
+              <option value="chandigarh">Chandigarh</option>
+            </optgroup>
+            <optgroup label="Delhi NCR">
+              <option value="new delhi">New Delhi</option>
+              <option value="noida">Noida</option>
+              <option value="ghaziabad">Ghaziabad</option>
+              <option value="gurugram">Gurugram</option>
+              <option value="faridabad">Faridabad</option>
+            </optgroup>
+            <optgroup label="Goa">
+              <option value="porvorim">Porvorim</option>
+            </optgroup>
+            <optgroup label="Gujarat">
+              <option value="ahmedabad">Ahmedabad</option>
+              <option value="surat">Surat</option>
+            </optgroup>
+            <optgroup label="Haryana">
+              <option value="gurugram">Gurugram</option>
+              <option value="faridabad">Faridabad</option>
+            </optgroup>
+            <optgroup label="Jammu & Kashmir">
+              <option value="jammu">Jammu</option>
+            </optgroup>
+            <optgroup label="Jharkhand">
+              <option value="dhanbad">Dhanbad</option>
+            </optgroup>
+            <optgroup label="Karnataka">
+              <option value="bengaluru">Bengaluru</option>
+            </optgroup>
+            <optgroup label="Kerala">
+              <option value="kochi">Kochi</option>
+            </optgroup>
+            <optgroup label="Madhya Pradesh">
+              <option value="indore">Indore</option>
+            </optgroup>
+            <optgroup label="Maharashtra">
+              <option value="mumbai" selected>Mumbai</option>
+              <option value="pune">Pune</option>
+              <option value="nagpur">Nagpur</option>
+              <option value="nashik">Nashik</option>
+            </optgroup>
+            <optgroup label="Odisha">
+              <option value="bhubaneswar">Bhubaneswar</option>
+            </optgroup>
+            <optgroup label="Punjab / Chandigarh Region">
+              <option value="chandigarh">Chandigarh</option>
+              <option value="ludhiana">Ludhiana</option>
+              <option value="amritsar">Amritsar</option>
+            </optgroup>
+            <optgroup label="Rajasthan">
+              <option value="jaipur">Jaipur</option>
+              <option value="jodhpur">Jodhpur</option>
+              <option value="udaipur">Udaipur</option>
+            </optgroup>
+            <optgroup label="Tamil Nadu">
+              <option value="chennai">Chennai</option>
+              <option value="coimbatore">Coimbatore</option>
+              <option value="madurai">Madurai</option>
+            </optgroup>
+            <optgroup label="Telangana">
+              <option value="hyderabad">Hyderabad</option>
+            </optgroup>
+            <optgroup label="Uttar Pradesh">
+              <option value="lucknow">Lucknow</option>
+              <option value="noida">Noida</option>
+              <option value="ghaziabad">Ghaziabad</option>
+              <option value="kanpur">Kanpur</option>
+              <option value="varanasi">Varanasi</option>
+            </optgroup>
+            <optgroup label="West Bengal">
+              <option value="kolkata">Kolkata</option>
+              <option value="siliguri">Siliguri</option>
+            </optgroup>
+          </select>
+        </div>
+        
+        <div class="glass-card" style="margin-top: 25px; padding: 30px; border-color: rgba(197, 168, 128, 0.1); width: 100%; max-width: 100%;">
+          <h3 id="dealer-name" style="font-family: var(--font-display); color: #fff; font-size: 1.4rem; margin-bottom: 10px;">Triumph Mumbai</h3>
+          <p id="dealer-address" style="font-size: 0.9rem; color: var(--color-text-muted); line-height: 1.5; margin-bottom: 20px;">Hubtown Viva, Western Express Highway, Andheri East, Mumbai, Maharashtra 400069</p>
+          
+          <div style="display: flex; gap: 40px; margin-bottom: 25px;">
+            <div>
+              <span class="form-label" style="margin-bottom: 4px;">Phone</span>
+              <span id="dealer-phone" style="font-weight: 500; font-size: 0.95rem; color: #fff;">+91 22 6699 8888</span>
+            </div>
+            <div>
+              <span class="form-label" style="margin-bottom: 4px;">Hours</span>
+              <span style="font-weight: 500; font-size: 0.95rem; color: #fff;">09:30 AM - 07:00 PM</span>
+            </div>
+          </div>
+          
+          <a href="#" class="btn-luxury solid booking-trigger" style="display: inline-block; padding: 12px 28px; font-size: 0.75rem; text-decoration: none;">Schedule Visit</a>
+        </div>
+      </div>
+      
+      <!-- Vector Map Placeholder -->
+      <div class="showroom-visuals" style="height: 380px; background: rgba(0,0,0,0.2);">
+        <div style="text-align: center; color: var(--color-text-muted); font-size: 0.9rem; padding: 20px;">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#c5a880" stroke-width="1.5" style="margin-bottom: 15px;"><path d="M12 2a8 8 0 0 0-8 8c0 5.25 8 12 8 12s8-6.75 8-12a8 8 0 0 0-8-8z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <div style="font-weight: 600; color: #fff; letter-spacing: 1px; text-transform: uppercase;">Interactive Location Grid</div>
+          <div style="font-size: 0.75rem; margin-top: 5px;">Latitude / Longitude Map Coordinates Connected</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Timeline Section -->
+  <section id="timeline-heritage" class="reveal-hidden">
+    <div class="section-header">
+      <span class="section-tag">[ Brand Heritage ]</span>
+      <h2 class="section-title">The Century <span>Journey</span></h2>
+      <p class="section-desc">An interactive overview of the engineering milestones that shaped Triumph's racing and design history since 1902.</p>
+    </div>
+    
+    <div style="position: relative; padding: 20px 0;">
+      <!-- Vertical line -->
+      <div style="position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: rgba(197, 168, 128, 0.15); transform: translateX(-50%);"></div>
+      
+      <!-- Timeline Node 1 -->
+      <div class="showroom-grid" style="grid-template-columns: 1fr 1fr; gap: 60px; margin-bottom: 50px; position: relative;">
+        <div style="text-align: right; padding-right: 30px;">
+          <h3 style="font-family: var(--font-display); font-size: 2.2rem; color: var(--color-gold); font-weight: 700;">1902</h3>
+          <h4 style="font-size: 1.15rem; color: #fff; margin-bottom: 8px;">The First Milestone</h4>
+          <p style="font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.5; max-width: 400px; margin-left: auto;">Triumph produces its very first motorized vehicle, featuring a 2.25hp engine bolted to a bicycle frame, launching the historic British legacy.</p>
+        </div>
+        <div></div>
+        <div style="position: absolute; left: 50%; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--color-gold); border: 3px solid #070708; transform: translateX(-50%);"></div>
+      </div>
+
+      <!-- Timeline Node 2 -->
+      <div class="showroom-grid" style="grid-template-columns: 1fr 1fr; gap: 60px; margin-bottom: 50px; position: relative;">
+        <div></div>
+        <div style="padding-left: 30px;">
+          <h3 style="font-family: var(--font-display); font-size: 2.2rem; color: var(--color-gold); font-weight: 700;">1959</h3>
+          <h4 style="font-size: 1.15rem; color: #fff; margin-bottom: 8px;">The Bonneville Era</h4>
+          <p style="font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.5; max-width: 400px;">The iconic Bonneville T120 is introduced. Named after the Utah Salt Flats, it carves high-speed world records and establishes the retro bobber style.</p>
+        </div>
+        <div style="position: absolute; left: 50%; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--color-gold); border: 3px solid #070708; transform: translateX(-50%);"></div>
+      </div>
+
+      <!-- Timeline Node 3 -->
+      <div class="showroom-grid" style="grid-template-columns: 1fr 1fr; gap: 60px; margin-bottom: 50px; position: relative;">
+        <div style="text-align: right; padding-right: 30px;">
+          <h3 style="font-family: var(--font-display); font-size: 2.2rem; color: var(--color-gold); font-weight: 700;">2019</h3>
+          <h4 style="font-size: 1.15rem; color: #fff; margin-bottom: 8px;">Moto2™ Engine Partnership</h4>
+          <p style="font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.5; max-width: 400px; margin-left: auto;">Triumph signs on as the exclusive engine supplier to the Moto2™ World Championship, supplying custom-tuned 765cc triple race blocks.</p>
+        </div>
+        <div></div>
+        <div style="position: absolute; left: 50%; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--color-gold); border: 3px solid #070708; transform: translateX(-50%);"></div>
+      </div>
+
+      <!-- Timeline Node 4 -->
+      <div class="showroom-grid" style="grid-template-columns: 1fr 1fr; position: relative;">
+        <div></div>
+        <div style="padding-left: 30px;">
+          <h3 style="font-family: var(--font-display); font-size: 2.2rem; color: var(--color-gold); font-weight: 700;">2024</h3>
+          <h4 style="font-size: 1.15rem; color: #fff; margin-bottom: 8px;">The 400cc Revolution</h4>
+          <p style="font-size: 0.85rem; color: var(--color-text-muted); line-height: 1.5; max-width: 400px;">Triumph launches the Speed 400 and Scrambler 400 X, introducing authentic Hinckley styling and single-cylinder performance to global street grids.</p>
+        </div>
+        <div style="position: absolute; left: 50%; top: 20px; width: 12px; height: 12px; border-radius: 50%; background: var(--color-gold); border: 3px solid #070708; transform: translateX(-50%);"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Community Section -->
+  <section id="community" class="reveal-hidden">
+    <div class="section-header">
+      <span class="section-tag">[ Rider Community ]</span>
+      <h2 class="section-title">The Rider <span>Circle</span></h2>
+      <p class="section-desc">Connect with individual owners, join regional weekend cruises, and share adventure logs.</p>
+    </div>
+    
+    <div class="lifestyle-grid" style="grid-template-columns: 0.8fr 1.2fr;">
+      <div class="editorial-stack">
+        <div class="stack-card" style="cursor: default;">
+          <div class="stack-info" style="display: block;">
+            <span class="stack-tag">Upcoming Event</span>
+            <h4 class="stack-title" style="color: #fff; margin-top: 5px;">Tiger Adventure Trail - Leh</h4>
+            <p class="stack-desc">June 20, 2026. A 6-day off-road trail riding training program across Ladakh valleys.</p>
+          </div>
+        </div>
+        
+        <div class="stack-card" style="cursor: default;">
+          <div class="stack-info" style="display: block;">
+            <span class="stack-tag">Weekend Ride</span>
+            <h4 class="stack-title" style="color: #fff; margin-top: 5px;">Bonneville Coastal Cruise</h4>
+            <p class="stack-desc">Weekly meetup. Sunday morning group ride starting from Mumbai to Alibaug lanes.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="editorial-card">
+        <div class="editorial-bg" style="background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('triumph_street_triple.png');"></div>
+        <div class="editorial-body">
+          <h3 class="editorial-title" style="font-size: 1.8rem;">"Life in the Triple Lane"</h3>
+          <p class="editorial-desc">Read Vikram's owner story about crossing 40,000 km on his Street Triple 765 RS across national expressways.</p>
+          <a href="#" class="editorial-link">
+            <span>Read Story</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial & News Grid Section -->
+  <section id="editorial" class="reveal-hidden">
+    <div class="section-header">
+      <span class="section-tag">[ Brand Lifestyle ]</span>
+      <h2 class="section-title">Where Every Story<br>Sparks A Journey</h2>
+      <p class="section-desc">Delve into our heritage, racing milestones, and upcoming brand experiences. From the track to the highway, discover Triumph.</p>
+    </div>
+
+    <div class="lifestyle-grid">
+      
+      <!-- Primary Large Card -->
+      <div class="editorial-card reveal-hidden">
+        <div class="editorial-bg" style="background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('triumph_bonneville_bobber.png');"></div>
+        <div class="editorial-body">
+          <h3 class="editorial-title">The Bonneville Experience Wrapped</h3>
+          <p class="editorial-desc">What Happens When Engineered Elegance Meets Human Artistry? Uncover the custom cruiser Bobber details.</p>
+          <a href="bike-details.html?model=bonneville-bobber" class="editorial-link">
+            <span>Read Specifications</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Secondary Right Stack -->
+      <div class="editorial-stack">
+        
+        <a href="bike-details.html?model=trident-660" class="stack-card reveal-hidden delay-100">
+          <div class="stack-icon" style="background-image: url('triumph_trident_660.png');"></div>
+          <div class="stack-info">
+            <span class="stack-tag">News & Events</span>
+            <h4 class="stack-title">Racing Winning. Trident 660.</h4>
+            <p class="stack-desc">Discover mid-weight roadster performance. Characterful triple engine meets class-leading tech.</p>
+          </div>
+        </a>
+
+        <a href="bike-details.html?model=tiger-1200" class="stack-card reveal-hidden delay-200">
+          <div class="stack-icon" style="background-image: url('triumph_tiger_twelve.png');"></div>
+          <div class="stack-info">
+            <span class="stack-tag">Adventure Explorer</span>
+            <h4 class="stack-title">Tiger 1200 Rally Explorer</h4>
+            <p class="stack-desc">The ultimate adventure ride. 30-litre long distance tank, blind-spot radar, and active suspension.</p>
+          </div>
+        </a>
+
+        <a href="bike-details.html?model=speed-400" class="stack-card reveal-hidden delay-300">
+          <div class="stack-icon" style="background-image: url('triumph_speed_400.png');"></div>
+          <div class="stack-info">
+            <span class="stack-tag">Modern Classics</span>
+            <h4 class="stack-title">Speed 400 - Born for the Ride</h4>
+            <p class="stack-desc">Iconic Triumph styling, single-cylinder power, and responsive modern specifications.</p>
+          </div>
+        </a>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-info">
+        <a href="index.html" class="triumph-logo">TRIUMPH<span>.</span></a>
+        <p class="footer-desc">Precision engineering, racing heritage, and design excellence since 1902. Crafted for the ultimate ride.</p>
+      </div>
+      
+      <div>
+        <h4 class="footer-column-title">Motorcycles</h4>
+        <div class="footer-links">
+          <a href="motorcycles.html?cat=Roadsters">Roadsters</a>
+          <a href="motorcycles.html?cat=Classics">Modern Classics</a>
+          <a href="motorcycles.html?cat=Adventure">Adventure</a>
+          <a href="motorcycles.html?cat=Rocket+3">Rocket 3</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-column-title">Experience</h4>
+        <div class="footer-links">
+          <a href="#">Racing Heritage</a>
+          <a href="#">Factory Tours</a>
+          <a href="#">Triumph School</a>
+          <a href="#">Latest News</a>
+        </div>
+      </div>
+
+      <div>
+        <h4 class="footer-column-title">Support</h4>
+        <div class="footer-links">
+          <a href="#">Dealer Locator</a>
+          <a href="#" class="booking-trigger">Book Test Ride</a>
+          <a href="#" class="enquiry-trigger">Accessories</a>
+          <a href="#">Contact Us</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="copyright">© 2026 Triumph Motorcycles. All Rights Reserved.</div>
+      <div class="footer-legal-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">CSR Policy</a>
+        <a href="#">Terms & Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modals -->
+  <div class="modal-overlay" id="enquiry-modal">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="close-enquiry">&times;</button>
+      <h3 class="modal-title">Enquire Brochure</h3>
+      <p class="modal-sub">Receive full specs and pricing sheets in your inbox.</p>
+      <form class="modal-form" id="enquiry-form">
+        <div class="form-group">
+          <label for="enq-name">Your Name</label>
+          <input type="text" id="enq-name" required placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label for="enq-email">Email Address</label>
+          <input type="email" id="enq-email" required placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label for="enq-phone">Phone Number</label>
+          <input type="tel" id="enq-phone" required placeholder="+91 99999 99999">
+        </div>
+        <div class="form-group">
+          <label for="enq-bike">Model of Interest</label>
+          <select id="enq-bike" required>
+            <option value="Street Triple 765">Street Triple 765</option>
+            <option value="Rocket 3 R">Rocket 3 R</option>
+            <option value="Tiger 1200 Rally">Tiger 1200 Rally</option>
+            <option value="Speed 400">Speed 400</option>
+            <option value="Trident 660">Trident 660</option>
+            <option value="Bonneville Bobber">Bonneville Bobber</option>
+          </select>
+        </div>
+        <button type="submit" class="btn-luxury solid" style="width: 100%; border: none;">Submit Inquiry</button>
+      </form>
+      <div class="modal-success-msg" id="enquiry-success-msg">
+        <h4>Request Submitted</h4>
+        <p>A consultant will contact you via email shortly.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="booking-modal">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="close-booking">&times;</button>
+      <h3 class="modal-title">Book an Experience</h3>
+      <p class="modal-sub">Confirm a test ride with your local dealer.</p>
+      <form class="modal-form" id="booking-form">
+        <div class="form-group">
+          <label for="book-name">Your Name</label>
+          <input type="text" id="book-name" required placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label for="book-email">Email Address</label>
+          <input type="email" id="book-email" required placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label for="book-phone">Phone Number</label>
+          <input type="tel" id="book-phone" required placeholder="+91 99999 99999">
+        </div>
+        <div class="form-group">
+          <label for="book-bike">Select Bike</label>
+          <select id="book-bike" required>
+            <option value="Street Triple 765">Street Triple 765</option>
+            <option value="Rocket 3 R">Rocket 3 R</option>
+            <option value="Tiger 1200 Rally">Tiger 1200 Rally</option>
+            <option value="Speed 400">Speed 400</option>
+            <option value="Trident 660">Trident 660</option>
+            <option value="Bonneville Bobber">Bonneville Bobber</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="book-date">Preferred Date</label>
+          <input type="date" id="book-date" required>
+        </div>
+        <div class="form-group">
+          <label for="book-location">Dealer Location</label>
+          <input type="text" id="book-location" required placeholder="City/State">
+        </div>
+        <button type="submit" class="btn-luxury solid" style="width: 100%; border: none;">Confirm Booking</button>
+      </form>
+      <div class="modal-success-msg" id="booking-success-msg">
+        <h4>Booking Confirmed!</h4>
+        <p>Your session slot has been registered. We sent details to your inbox.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <div class="mobile-bottom-nav">
+    <a href="index.html" class="mobile-nav-item active">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <span>Home</span>
+    </a>
+    <a href="motorcycles.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+      <span>Showroom</span>
+    </a>
+    <a href="quiz.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      <span>Matcher</span>
+    </a>
+    <a href="merchandise.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+      <span>Gear</span>
+    </a>
+    <a href="login.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <span>Console</span>
+    </a>
+  </div>
+
+  <script src="app.js"></script>
+  <script src="app-chatbot.js"></script>
+</body>
+</html>

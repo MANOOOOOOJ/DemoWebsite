@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Triumph Comparison Matrix | For the Ride</title>
+  <meta name="description" content="Compare specifications, engine sizes, power outputs, and dimensions side-by-side for your favorite Triumph Motorcycles.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .compare-wrapper {
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 120px 20px 80px;
+      position: relative;
+      z-index: 10;
+    }
+    
+    .compare-header {
+      margin-bottom: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    
+    .compare-table-container {
+      background: rgba(13, 13, 15, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(197, 168, 128, 0.15);
+      border-radius: 20px;
+      overflow-x: auto;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    
+    table.compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: center;
+      font-size: 0.9rem;
+      min-width: 700px;
+    }
+    
+    .compare-table th, .compare-table td {
+      padding: 22px 18px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: var(--color-text-main);
+      font-weight: 300;
+      vertical-align: middle;
+      border-right: 1px solid rgba(255, 255, 255, 0.03);
+    }
+    
+    .compare-table th:last-child, .compare-table td:last-child {
+      border-right: none;
+    }
+    
+    .compare-table th {
+      background: rgba(255, 255, 255, 0.02);
+      color: #fff;
+      font-family: var(--font-display);
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    
+    .compare-table td.label-col {
+      text-align: left;
+      font-weight: 600;
+      color: var(--color-gold);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      width: 200px;
+      background: rgba(0, 0, 0, 0.2);
+    }
+    
+    .compare-table tr:hover td {
+      background: rgba(255, 255, 255, 0.01);
+    }
+    
+    .compare-bike-header {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      padding: 10px 0;
+    }
+    
+    .compare-bike-img {
+      max-width: 160px;
+      max-height: 90px;
+      object-fit: contain;
+      filter: drop-shadow(0 5px 15px rgba(0, 0, 0, 0.5));
+    }
+    
+    .compare-bike-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: #fff;
+    }
+    
+    .advantage-highlight {
+      background: rgba(197, 168, 128, 0.08) !important;
+      color: var(--color-gold) !important;
+      font-weight: 600 !important;
+      border-left: 2px solid var(--color-gold);
+      border-right: 2px solid var(--color-gold);
+    }
+    
+    .empty-compare-state {
+      text-align: center;
+      padding: 60px 40px;
+      color: var(--color-text-muted);
+    }
+    
+    .remove-compare-btn {
+      background: transparent;
+      border: none;
+      color: #e74c3c;
+      cursor: pointer;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-family: var(--font-ui);
+      margin-top: 5px;
+      transition: color 0.3s;
+    }
+    
+    .remove-compare-btn:hover {
+      color: #fff;
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body class="loading">
+
+  <!-- Minimalist Brand Preloader -->
+  <div id="preloader">
+    <div class="preloader-brand">MATRIX</div>
+  </div>
+
+  <!-- Drifting Ambient Highlights -->
+  <div class="ambient-glows">
+    <div class="glow-circle"></div>
+    <div class="glow-circle"></div>
+  </div>
+
+  <!-- Floating Navigation -->
+  <header>
+    <a href="index.html" class="triumph-logo">TRIUMPH<span>.</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="motorcycles.html">Showroom</a>
+      <a href="compare.html" class="active">Comparison</a>
+      <a href="login.html">Console</a>
+    </nav>
+    <a href="motorcycles.html" class="nav-cta">Add Vehicles</a>
+  </header>
+
+  <div class="compare-wrapper">
+    <div class="compare-header">
+      <div>
+        <span class="section-tag">[ Specifications ]</span>
+        <h2 class="section-title" style="margin: 0;">Comparison <span>Matrix</span></h2>
+        <p class="section-desc" style="margin: 5px 0 0;">Review side-by-side technical advantages and metrics. Gold cells highlight best-in-class metrics.</p>
+      </div>
+      <button class="btn-quiz" id="clear-compare-btn">Reset Grid</button>
+    </div>
+
+    <!-- MAIN DYNAMIC MATRIX CONTAINER -->
+    <div class="compare-table-container" id="matrix-container">
+      <!-- Injected by JS -->
+      <div class="empty-compare-state">
+        <h3 style="font-family: var(--font-display); color: #fff; margin-bottom: 15px;">No Motorcycles Selected</h3>
+        <p style="margin-bottom: 25px;">Go to the Online Showroom and check the "Compare" box on up to 3 bikes to analyze them here.</p>
+        <a href="motorcycles.html" class="btn-quiz next" style="text-decoration: none; display: inline-block;">Open Showroom</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Fade out preloader
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const preloader = document.getElementById('preloader');
+        preloader.classList.add('fade-out');
+        document.body.classList.remove('loading');
+      }, 800);
+    });
+
+    document.addEventListener('DOMContentLoaded', async () => {
+      const matrixContainer = document.getElementById('matrix-container');
+      const clearBtn = document.getElementById('clear-compare-btn');
+
+      // Load selections from localStorage
+      let selections = JSON.parse(localStorage.getItem('triumphCompareList') || '[]');
+
+      if (selections.length === 0) {
+        clearBtn.style.display = 'none';
+        return;
+      }
+
+      // Fetch all bikes to build data
+      try {
+        const response = await fetch('/api/bikes');
+        const allBikes = await response.json();
+        
+        // Filter out details for selected items
+        const targetBikes = allBikes.filter(b => selections.includes(b.id)).slice(0, 3);
+        
+        if (targetBikes.length === 0) return;
+        
+        clearBtn.style.display = 'inline-block';
+        buildMatrix(targetBikes);
+        highlightAdvantages(targetBikes);
+      } catch (err) {
+        console.error('Error fetching specs details:', err);
+      }
+
+      clearBtn.addEventListener('click', () => {
+        localStorage.removeItem('triumphCompareList');
+        location.reload();
+      });
+    });
+
+    function buildMatrix(bikes) {
+      const container = document.getElementById('matrix-container');
+      container.innerHTML = '';
+
+      let tableHTML = `<table class="compare-table">
+        <thead>
+          <tr>
+            <th class="label-col">Specification</th>
+            ${bikes.map(b => `
+              <th>
+                <div class="compare-bike-header">
+                  <img src="${b.img}" alt="${b.name}" class="compare-bike-img">
+                  <span class="compare-bike-name">${b.name}</span>
+                  <button class="remove-compare-btn" data-id="${b.id}">Remove</button>
+                </div>
+              </th>
+            `).join('')}
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td class="label-col">Price</td>
+            ${bikes.map(b => `<td style="font-weight: 600; color: #fff;">${b.price}</td>`).join('')}
+          </tr>
+          <tr>
+            <td class="label-col">Category</td>
+            ${bikes.map(b => `<td>${b.category}</td>`).join('')}
+          </tr>
+          <tr data-type="engine">
+            <td class="label-col">Engine Size</td>
+            ${bikes.map(b => `<td>${b.engine.split(',')[0]}</td>`).join('')}
+          </tr>
+          <tr data-type="power">
+            <td class="label-col">Peak Power</td>
+            ${bikes.map(b => `<td>${b.power}</td>`).join('')}
+          </tr>
+          <tr data-type="torque">
+            <td class="label-col">Peak Torque</td>
+            ${bikes.map(b => `<td>${b.torque}</td>`).join('')}
+          </tr>
+          <tr data-type="weight">
+            <td class="label-col">Wet Weight</td>
+            ${bikes.map(b => `<td>${b.weight}</td>`).join('')}
+          </tr>
+          <tr data-type="seat">
+            <td class="label-col">Seat Height</td>
+            ${bikes.map(b => `<td>${b.dimensions.seatHeight}</td>`).join('')}
+          </tr>
+          <tr data-type="fuel">
+            <td class="label-col">Fuel Capacity</td>
+            ${bikes.map(b => `<td>${b.dimensions.fuelCapacity}</td>`).join('')}
+          </tr>
+          <tr>
+            <td class="label-col">Key Features</td>
+            ${bikes.map(b => `
+              <td style="text-align: left; font-size: 0.8rem; line-height: 1.4;">
+                <ul style="padding-left: 15px; margin: 0;">
+                  ${b.features.slice(0, 4).map(f => `<li style="margin-bottom: 5px;">${f}</li>`).join('')}
+                </ul>
+              </td>
+            `).join('')}
+          </tr>
+          <tr>
+            <td class="label-col">Actions</td>
+            ${bikes.map(b => `
+              <td>
+                <a href="bike-details.html?model=${b.id}" class="btn-rec-cta solid" style="display: block; margin-bottom: 8px;">Configure</a>
+                <a href="index.html" class="btn-rec-cta outline" style="display: block;">Book Test Ride</a>
+              </td>
+            `).join('')}
+          </tr>
+        </tbody>
+      </table>`;
+
+      container.innerHTML = tableHTML;
+
+      // Handle item removal links
+      document.querySelectorAll('.remove-compare-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.id;
+          let selections = JSON.parse(localStorage.getItem('triumphCompareList') || '[]');
+          selections = selections.filter(item => item !== id);
+          localStorage.setItem('triumphCompareList', JSON.stringify(selections));
+          location.reload();
+        });
+      });
+    }
+
+    // Automatically highlights key competitive advantages
+    function highlightAdvantages(bikes) {
+      if (bikes.length <= 1) return;
+
+      // Helper to extract numbers
+      const getNum = (str) => parseFloat(str.replace(/[^\d.]/g, '')) || 0;
+
+      // 1. Power (max HP wins)
+      let maxPower = 0;
+      let powerIdx = -1;
+      bikes.forEach((b, idx) => {
+        const hpVal = getNum(b.power.split('@')[0]);
+        if (hpVal > maxPower) {
+          maxPower = hpVal;
+          powerIdx = idx;
+        }
+      });
+      if (powerIdx !== -1) highlightCell('power', powerIdx);
+
+      // 2. Torque (max Torque wins)
+      let maxTorque = 0;
+      let torqueIdx = -1;
+      bikes.forEach((b, idx) => {
+        const tVal = getNum(b.torque.split('@')[0]);
+        if (tVal > maxTorque) {
+          maxTorque = tVal;
+          torqueIdx = idx;
+        }
+      });
+      if (torqueIdx !== -1) highlightCell('torque', torqueIdx);
+
+      // 3. Weight (lightest wins)
+      let minWeight = 999;
+      let weightIdx = -1;
+      bikes.forEach((b, idx) => {
+        const wVal = getNum(b.weight);
+        if (wVal > 0 && wVal < minWeight) {
+          minWeight = wVal;
+          weightIdx = idx;
+        }
+      });
+      if (weightIdx !== -1) highlightCell('weight', weightIdx);
+
+      // 4. Fuel capacity (largest wins)
+      let maxFuel = 0;
+      let fuelIdx = -1;
+      bikes.forEach((b, idx) => {
+        const fVal = getNum(b.dimensions.fuelCapacity);
+        if (fVal > maxFuel) {
+          maxFuel = fVal;
+          fuelIdx = idx;
+        }
+      });
+      if (fuelIdx !== -1) highlightCell('fuel', fuelIdx);
+    }
+
+    function highlightCell(rowDataType, colIndex) {
+      const row = document.querySelector(`tr[data-type="${rowDataType}"]`);
+      if (row) {
+        // Cells are: Label Column (index 0) and then the bikes (index 1, 2, 3)
+        const cell = row.querySelectorAll('td')[colIndex + 1];
+        if (cell) {
+          cell.classList.add('advantage-highlight');
+          cell.title = "Technical advantage in comparison";
+        }
+      }
+    }
+  </script>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <div class="mobile-bottom-nav">
+    <a href="index.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <span>Home</span>
+    </a>
+    <a href="motorcycles.html" class="mobile-nav-item active">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+      <span>Showroom</span>
+    </a>
+    <a href="quiz.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      <span>Matcher</span>
+    </a>
+    <a href="merchandise.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+      <span>Gear</span>
+    </a>
+    <a href="login.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <span>Console</span>
+    </a>
+  </div>
+
+  <script src="app-chatbot.js"></script>
+</body>
+</html>

@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Triumph Ride Matcher | AI Bike Recommendation Quiz</title>
+  <meta name="description" content="Discover your perfect motorcycle match. Take our interactive ride selection quiz to find the Triumph that fits your style, power, and budget needs.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .quiz-wrapper {
+      max-width: 750px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 120px 20px 80px;
+      position: relative;
+      z-index: 10;
+    }
+    
+    .quiz-card {
+      background: rgba(13, 13, 15, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(197, 168, 128, 0.15);
+      border-radius: 20px;
+      padding: 40px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+      min-height: 480px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    
+    .quiz-progress {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 25px;
+    }
+    
+    .progress-bar {
+      flex: 1;
+      height: 3px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 2px;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .progress-fill {
+      position: absolute;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: 0%;
+      background: var(--color-gold);
+      transition: width 0.4s ease;
+    }
+    
+    .quiz-step {
+      display: none;
+      animation: fade-slide-in 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .quiz-step.active {
+      display: block;
+    }
+    
+    @keyframes fade-slide-in {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .step-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 500;
+      letter-spacing: 1px;
+      color: #fff;
+      margin-bottom: 12px;
+    }
+    
+    .step-desc {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      margin-bottom: 30px;
+      font-weight: 300;
+    }
+    
+    .options-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+    
+    @media (max-width: 580px) {
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .option-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 12px;
+      padding: 24px;
+      cursor: pointer;
+      transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    
+    .option-card:hover {
+      border-color: rgba(197, 168, 128, 0.5);
+      background: rgba(197, 168, 128, 0.03);
+      transform: translateY(-2px);
+    }
+    
+    .option-card.selected {
+      border-color: var(--color-gold);
+      background: rgba(197, 168, 128, 0.08);
+      box-shadow: 0 0 20px rgba(197, 168, 128, 0.1);
+    }
+    
+    .option-title {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      color: #fff;
+      font-weight: 500;
+    }
+    
+    .option-desc {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      font-weight: 300;
+      line-height: 1.4;
+    }
+    
+    .quiz-nav-btn {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 30px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 25px;
+    }
+    
+    .btn-quiz {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 25px;
+      font-family: var(--font-ui);
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-size: 0.75rem;
+      transition: all 0.3s;
+    }
+    
+    .btn-quiz:hover {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.04);
+    }
+    
+    .btn-quiz.next {
+      background: var(--color-gold);
+      color: #070708;
+      border: none;
+    }
+    
+    .btn-quiz.next:hover {
+      background: #fff;
+      box-shadow: 0 10px 20px rgba(197, 168, 128, 0.2);
+    }
+    
+    .btn-quiz:disabled {
+      opacity: 0.3;
+      cursor: not-allowed;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    /* Result section details */
+    .results-section {
+      display: none;
+      animation: fade-slide-in 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .results-section.active {
+      display: block;
+    }
+    
+    .results-title {
+      font-family: var(--font-display);
+      font-size: 2.2rem;
+      color: #fff;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+    
+    .results-subtitle {
+      font-size: 0.95rem;
+      color: var(--color-text-muted);
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    
+    .recommendations-list {
+      display: flex;
+      flex-direction: column;
+      gap: 25px;
+    }
+    
+    .rec-card {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 24px;
+      display: grid;
+      grid-template-columns: 140px 1fr 180px;
+      gap: 30px;
+      align-items: center;
+      transition: border-color 0.3s;
+    }
+    
+    .rec-card:hover {
+      border-color: rgba(197, 168, 128, 0.3);
+    }
+    
+    @media (max-width: 768px) {
+      .rec-card {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 20px;
+      }
+      .rec-img-holder {
+        margin: 0 auto;
+      }
+    }
+    
+    .rec-img-holder {
+      width: 140px;
+      height: 90px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    
+    .rec-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+    
+    .rec-info h3 {
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      color: #fff;
+      font-weight: 500;
+      margin-bottom: 6px;
+    }
+    
+    .rec-info p {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      font-weight: 300;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+    
+    .rec-badges {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    
+    @media (max-width: 768px) {
+      .rec-badges {
+        justify-content: center;
+      }
+    }
+    
+    .badge {
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--color-text-main);
+      font-size: 0.7rem;
+      padding: 4px 10px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .badge.gold {
+      background: rgba(197, 168, 128, 0.12);
+      color: var(--color-gold);
+    }
+    
+    .rec-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    
+    .btn-rec-cta {
+      text-decoration: none;
+      font-size: 0.75rem;
+      font-family: var(--font-ui);
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      padding: 12px 20px;
+      border-radius: 20px;
+      text-align: center;
+      transition: all 0.3s;
+    }
+    
+    .btn-rec-cta.solid {
+      background: var(--color-gold);
+      color: #000;
+    }
+    
+    .btn-rec-cta.solid:hover {
+      background: #fff;
+      box-shadow: 0 5px 15px rgba(197, 168, 128, 0.2);
+    }
+    
+    .btn-rec-cta.outline {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+    
+    .btn-rec-cta.outline:hover {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+  </style>
+</head>
+<body class="loading">
+
+  <!-- Minimalist Brand Preloader -->
+  <div id="preloader">
+    <div class="preloader-brand">QUIZ</div>
+  </div>
+
+  <!-- Drifting Ambient Highlights -->
+  <div class="ambient-glows">
+    <div class="glow-circle"></div>
+    <div class="glow-circle"></div>
+  </div>
+
+  <!-- Floating Navigation -->
+  <header>
+    <a href="index.html" class="triumph-logo">TRIUMPH<span>.</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="motorcycles.html">Showroom</a>
+      <a href="quiz.html" class="active">Quiz</a>
+      <a href="login.html">Console</a>
+    </nav>
+    <a href="index.html" class="nav-cta">Exit Quiz</a>
+  </header>
+
+  <div class="quiz-wrapper">
+    <!-- QUIZ STEPS CARD CONTAINER -->
+    <div class="glass-card quiz-card" id="quiz-container">
+      <div>
+        <div class="quiz-progress">
+          <div class="progress-bar"><div class="progress-fill" id="p1"></div></div>
+          <div class="progress-bar"><div class="progress-fill" id="p2"></div></div>
+          <div class="progress-bar"><div class="progress-fill" id="p3"></div></div>
+          <div class="progress-bar"><div class="progress-fill" id="p4"></div></div>
+        </div>
+
+        <!-- STEP 1: STYLE -->
+        <div class="quiz-step active" data-step="0">
+          <h2 class="step-title">What is your ideal <span>riding environment</span>?</h2>
+          <p class="step-desc">Select the primary landscape where your motorcycle will run.</p>
+          <div class="options-grid">
+            <div class="option-card" data-key="style" data-value="Classics">
+              <span class="option-title">Retro Cruise &amp; Heritage</span>
+              <span class="option-desc">Classic peashooter exhausts, cafe racer bars, and authentic chrome detail. Perfect for leisurely weekend cruising.</span>
+            </div>
+            <div class="option-card" data-key="style" data-value="Roadsters">
+              <span class="option-title">Naked Urban Sports</span>
+              <span class="option-desc">Aggressive street styling, light chassis weight, and inline triple engines designed to carve city grids.</span>
+            </div>
+            <div class="option-card" data-key="style" data-value="Adventure">
+              <span class="option-title">Long Travel Off-Road</span>
+              <span class="option-desc">Tall ground clearance, long wind deflectors, and heavy-duty crash bars built for global exploration.</span>
+            </div>
+            <div class="option-card" data-key="style" data-value="Sport">
+              <span class="option-title">High Speed Fairing</span>
+              <span class="option-desc">Full aerodynamics, sporty crouched posture, and high-revving track-focused engine limits.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2: POWER -->
+        <div class="quiz-step" data-step="1">
+          <h2 class="step-title">Select your preferred <span>performance scale</span>.</h2>
+          <p class="step-desc">Choose an engine displacement character that matches your experience level.</p>
+          <div class="options-grid">
+            <div class="option-card" data-key="power" data-value="accessible">
+              <span class="option-title">Lightweight Single (250cc - 400cc)</span>
+              <span class="option-desc">Extremely agile, low weight (under 180kg), and accessible single-cylinder punch. Ideal for daily commutes.</span>
+            </div>
+            <div class="option-card" data-key="power" data-value="midweight">
+              <span class="option-title">Dynamic Triple (660cc - 800cc)</span>
+              <span class="option-desc">Balanced power, high-revving triple engine scream, and mid-range torque for confidence-inspiring roadster speeds.</span>
+            </div>
+            <div class="option-card" data-key="power" data-value="highpower">
+              <span class="option-title">Flagship Parallel Twin (900cc - 1200cc)</span>
+              <span class="option-desc">Deep rumble torque, heavy throttle response, and luxury classic engine presence for long highways.</span>
+            </div>
+            <div class="option-card" data-key="power" data-value="extreme">
+              <span class="option-title">Hyper-Tourer / Storm (1200cc - 2500cc)</span>
+              <span class="option-desc">Uncapped muscle performance. High horsepower limits and record-breaking engine configurations.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: BUDGET -->
+        <div class="quiz-step" data-step="2">
+          <h2 class="step-title">Specify your approximate <span>budget bracket</span>.</h2>
+          <p class="step-desc">This helps filter the selection grid based on ex-showroom pricing in India.</p>
+          <div class="options-grid">
+            <div class="option-card" data-key="budget" data-value="3">
+              <span class="option-title">Under ₹ 3.0 Lakh</span>
+              <span class="option-desc">Highly accessible entry point, including single-cylinder TR-Series modern classics.</span>
+            </div>
+            <div class="option-card" data-key="budget" data-value="10">
+              <span class="option-title">₹ 7.0 Lakh - ₹ 10.5 Lakh</span>
+              <span class="option-desc">Premium midweight roadsters, entry adventure sports, and 900cc parallel classics.</span>
+            </div>
+            <div class="option-card" data-key="budget" data-value="15">
+              <span class="option-title">₹ 11.0 Lakh - ₹ 15.0 Lakh</span>
+              <span class="option-desc">High-torque 1200cc classics, Speed Twins, Bobbers, and flagship GT touring bikes.</span>
+            </div>
+            <div class="option-card" data-key="budget" data-value="25">
+              <span class="option-title">₹ 16.0 Lakh+</span>
+              <span class="option-desc">Ultimate machines, including Speed Triple 1200, Tiger 1200 Rally, and the Rocket 3 Storm.</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 4: ERGONOMICS -->
+        <div class="quiz-step" data-step="3">
+          <h2 class="step-title">Choose your preferred <span>riding stance</span>.</h2>
+          <p class="step-desc">Pick an ergonomic footprint that feels most natural to you.</p>
+          <div class="options-grid">
+            <div class="option-card" data-key="ergo" data-value="low">
+              <span class="option-title">Low &amp; Grounded (Cruiser Style)</span>
+              <span class="option-desc">Seat height below 770mm. Flat foot comfort, forward footpegs, and relaxed handlebar sweeps.</span>
+            </div>
+            <div class="option-card" data-key="ergo" data-value="neutral">
+              <span class="option-title">Upright &amp; Standard (Roadster / Classics)</span>
+              <span class="option-desc">Seat height 780mm - 810mm. Dynamic street visibility, standard footpegs, and neutral lean angles.</span>
+            </div>
+            <div class="option-card" data-key="ergo" data-value="high">
+              <span class="option-title">Tall Adventure Command</span>
+              <span class="option-desc">Seat height 820mm - 890mm. Long suspension clearance, upright back posture, and high commanding road overview.</span>
+            </div>
+            <div class="option-card" data-key="ergo" data-value="tucked">
+              <span class="option-title">Crouched Sport Attack</span>
+              <span class="option-desc">Rearset footpegs, clip-on bars, and forward-leaning posture built for high-speed aerodynamics.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- QUIZ BUTTONS -->
+      <div class="quiz-nav-btn">
+        <button class="btn-quiz" id="btn-prev" disabled>Back</button>
+        <button class="btn-quiz next" id="btn-next" disabled>Next Step</button>
+      </div>
+    </div>
+
+    <!-- 3. RESULTS PAGE (HIDDEN BY DEFAULT) -->
+    <div class="results-section" id="results-view">
+      <h2 class="results-title">Your Triumph <span>Recommendations</span></h2>
+      <p class="results-subtitle">Based on your riding profile, these top 3 motorcycles match your style.</p>
+      
+      <div class="recommendations-list" id="recommendations-list">
+        <!-- Dynmamically injected cards -->
+      </div>
+      
+      <div style="text-align: center; margin-top: 40px;">
+        <button class="btn-quiz" onclick="location.reload()">Retake Quiz</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Fade out preloader
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const preloader = document.getElementById('preloader');
+        preloader.classList.add('fade-out');
+        document.body.classList.remove('loading');
+      }, 800);
+    });
+
+    // Quiz logic
+    const answers = {
+      style: null,
+      power: null,
+      budget: null,
+      ergo: null
+    };
+
+    let currentStepIndex = 0;
+    const steps = document.querySelectorAll('.quiz-step');
+    const prevBtn = document.getElementById('btn-prev');
+    const nextBtn = document.getElementById('btn-next');
+    const quizContainer = document.getElementById('quiz-container');
+    const resultsView = document.getElementById('results-view');
+
+    // Option selections
+    const optionCards = document.querySelectorAll('.option-card');
+    optionCards.forEach(card => {
+      card.addEventListener('click', () => {
+        const key = card.dataset.key;
+        const value = card.dataset.value;
+        
+        // Remove selected class from siblings in same step
+        const step = card.closest('.quiz-step');
+        step.querySelectorAll('.option-card').forEach(c => c.classList.remove('selected'));
+        
+        card.classList.add('selected');
+        answers[key] = value;
+        
+        // Enable next button
+        nextBtn.removeAttribute('disabled');
+      });
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentStepIndex < steps.length - 1) {
+        // Shift progress fill
+        document.getElementById(`p${currentStepIndex + 1}`).style.width = '100%';
+        
+        steps[currentStepIndex].classList.remove('active');
+        currentStepIndex++;
+        steps[currentStepIndex].classList.add('active');
+        
+        prevBtn.removeAttribute('disabled');
+        
+        // Disable next button if next step option is not yet selected
+        const currentKey = steps[currentStepIndex].querySelector('.option-card').dataset.key;
+        if (answers[currentKey]) {
+          nextBtn.removeAttribute('disabled');
+        } else {
+          nextBtn.setAttribute('disabled', 'true');
+        }
+
+        if (currentStepIndex === steps.length - 1) {
+          nextBtn.textContent = 'Finish Match';
+        }
+      } else {
+        // Complete last progress fill and compute results
+        document.getElementById(`p4`).style.width = '100%';
+        calculateRecommendations();
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (currentStepIndex > 0) {
+        document.getElementById(`p${currentStepIndex}`).style.width = '0%';
+        
+        steps[currentStepIndex].classList.remove('active');
+        currentStepIndex--;
+        steps[currentStepIndex].classList.add('active');
+        
+        nextBtn.textContent = 'Next Step';
+        nextBtn.removeAttribute('disabled');
+        
+        if (currentStepIndex === 0) {
+          prevBtn.setAttribute('disabled', 'true');
+        }
+      }
+    });
+
+    async function calculateRecommendations() {
+      try {
+        quizContainer.style.display = 'none';
+        resultsView.classList.add('active');
+        
+        const response = await fetch('/api/bikes');
+        const bikes = await response.json();
+        
+        // Score each bike
+        const scoredBikes = bikes.map(bike => {
+          let score = 0;
+          
+          // 1. Category Style Matching
+          if (bike.category === answers.style) {
+            score += 40;
+          } else if (answers.style === 'Classics' && (bike.category === 'Rocket 3')) {
+            // Classics matches Rocket 3 cruiser category closely
+            score += 20;
+          }
+          
+          // 2. Power Matching
+          const disp = parseInt(bike.engine.split(' ')[0].replace(/,/g, ''));
+          if (answers.power === 'accessible' && disp <= 400) score += 30;
+          else if (answers.power === 'midweight' && disp > 400 && disp <= 800) score += 30;
+          else if (answers.power === 'highpower' && disp > 800 && disp <= 1200) score += 30;
+          else if (answers.power === 'extreme' && disp > 1200) score += 30;
+          else score += 10; // partial engine compatibility
+          
+          // 3. Budget Matching (converted to Lakhs float)
+          const priceStr = bike.price.replace(/[^\d.]/g, ''); // Extract Lakhs digit
+          const price = parseFloat(priceStr);
+          const limit = parseFloat(answers.budget);
+          
+          if (limit === 3 && price <= 3.0) score += 20;
+          else if (limit === 10 && price > 3.0 && price <= 10.5) score += 20;
+          else if (limit === 15 && price > 10.5 && price <= 15.5) score += 20;
+          else if (limit === 25 && price > 15.5) score += 20;
+          else score += 5;
+          
+          // 4. Ergonomics Stance Matching
+          const seatHeightStr = bike.dimensions.seatHeight.replace(/[^\d]/g, '');
+          const seatHeight = parseInt(seatHeightStr) || 800;
+          
+          if (answers.ergo === 'low' && seatHeight < 770) score += 10;
+          else if (answers.ergo === 'neutral' && seatHeight >= 770 && seatHeight <= 815) score += 10;
+          else if (answers.ergo === 'high' && seatHeight > 815) score += 10;
+          else if (answers.ergo === 'tucked' && (bike.category === 'Sport' || bike.id.includes('rs') || bike.id.includes('rx'))) score += 10;
+          
+          return { bike, score };
+        });
+        
+        // Sort by highest score
+        scoredBikes.sort((a, b) => b.score - a.score);
+        
+        // Take top 3
+        const top3 = scoredBikes.slice(0, 3);
+        const listContainer = document.getElementById('recommendations-list');
+        listContainer.innerHTML = '';
+        
+        top3.forEach((rec, idx) => {
+          const b = rec.bike;
+          const card = document.createElement('div');
+          card.className = 'rec-card';
+          
+          // Determine matches keywords
+          let compatibility = 'High Match';
+          if (idx === 0) compatibility = 'Ideal Match';
+          
+          card.innerHTML = `
+            <div class="rec-img-holder">
+              <img src="${b.img}" alt="${b.name}" class="rec-img">
+            </div>
+            <div class="rec-info">
+              <h3>${b.name}</h3>
+              <p>${b.description}</p>
+              <div class="rec-badges">
+                <span class="badge gold">${compatibility}</span>
+                <span class="badge">${b.category}</span>
+                <span class="badge">${b.engine.split(',')[0]}</span>
+              </div>
+            </div>
+            <div class="rec-actions">
+              <span class="results-subtitle" style="margin: 0; font-weight: 600; color: #fff; font-size: 1.1rem;">${b.price}</span>
+              <a href="bike-details.html?model=${b.id}" class="btn-rec-cta solid">Configure Ride</a>
+              <a href="motorcycles.html" class="btn-rec-cta outline">Showroom</a>
+            </div>
+          `;
+          listContainer.appendChild(card);
+        });
+        
+      } catch (err) {
+        console.error('Quiz recommendation calculation error:', err);
+      }
+    }
+  </script>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <div class="mobile-bottom-nav">
+    <a href="index.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <span>Home</span>
+    </a>
+    <a href="motorcycles.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+      <span>Showroom</span>
+    </a>
+    <a href="quiz.html" class="mobile-nav-item active">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      <span>Matcher</span>
+    </a>
+    <a href="merchandise.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+      <span>Gear</span>
+    </a>
+    <a href="login.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <span>Console</span>
+    </a>
+  </div>
+
+  <script src="app-chatbot.js"></script>
+</body>
+</html>

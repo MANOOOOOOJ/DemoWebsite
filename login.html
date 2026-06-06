@@ -1,0 +1,1282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Triumph Admin Console | For the Ride</title>
+  <meta name="description" content="Triumph Motorcycles Admin Console and notification center. Manage test ride logs, brochure enquiries, and mobile alerts.">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Custom Luxury Admin Panel Styles */
+    .admin-wrapper {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: calc(100vh - 80px);
+      padding: 120px 20px 60px;
+      position: relative;
+      z-index: 10;
+    }
+    
+    .glass-card {
+      background: rgba(13, 13, 15, 0.75);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(197, 168, 128, 0.15);
+      border-radius: 20px;
+      padding: 40px;
+      width: 100%;
+      max-width: 500px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    
+    .dashboard-view {
+      max-width: 1100px;
+      width: 100%;
+    }
+    
+    .card-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 2rem;
+      font-weight: 500;
+      letter-spacing: 2px;
+      color: #fff;
+      text-transform: uppercase;
+      margin-top: 10px;
+    }
+    
+    .card-title span {
+      color: var(--color-gold);
+    }
+    
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 5px;
+    }
+    
+    .form-group {
+      margin-bottom: 24px;
+      position: relative;
+    }
+    
+    .form-label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      color: var(--color-gold);
+      margin-bottom: 8px;
+      font-weight: 500;
+    }
+    
+    .form-input {
+      width: 100%;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 14px 18px;
+      border-radius: 10px;
+      color: #fff;
+      font-family: var(--font-ui);
+      font-size: 0.95rem;
+      transition: all 0.3s;
+    }
+    
+    .form-input:focus {
+      outline: none;
+      border-color: var(--color-gold);
+      background: rgba(255, 255, 255, 0.06);
+      box-shadow: 0 0 15px rgba(197, 168, 128, 0.1);
+    }
+    
+    .btn-submit {
+      width: 100%;
+      background: var(--color-gold);
+      color: #070708;
+      border: none;
+      padding: 16px;
+      border-radius: 10px;
+      font-family: var(--font-ui);
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.3s;
+      margin-top: 10px;
+    }
+    
+    .btn-submit:hover {
+      background: #fff;
+      box-shadow: 0 10px 20px rgba(197, 168, 128, 0.2);
+      transform: translateY(-2px);
+    }
+    
+    .auth-tip {
+      font-size: 0.8rem;
+      color: var(--color-text-muted);
+      text-align: center;
+      margin-top: 25px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      padding-top: 15px;
+      line-height: 1.5;
+    }
+    
+    .auth-tip code {
+      color: var(--color-gold);
+      background: rgba(197, 168, 128, 0.08);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.85rem;
+    }
+    
+    .alert-box {
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 20px;
+      display: none;
+      text-align: center;
+    }
+    
+    .alert-success {
+      background: rgba(46, 204, 113, 0.1);
+      border: 1px solid rgba(46, 204, 113, 0.3);
+      color: #2ecc71;
+    }
+    
+    .alert-danger {
+      background: rgba(231, 76, 60, 0.1);
+      border: 1px solid rgba(231, 76, 60, 0.3);
+      color: #e74c3c;
+    }
+    
+    /* Dashboard Specific Styles */
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      padding-bottom: 20px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+    
+    .dashboard-user {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    
+    .user-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--color-gold);
+      color: #000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-weight: 700;
+      font-family: var(--font-display);
+    }
+    
+    .btn-logout {
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 8px 18px;
+      border-radius: 20px;
+      cursor: pointer;
+      font-family: var(--font-ui);
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: all 0.3s;
+    }
+    
+    .btn-logout:hover {
+      border-color: #e74c3c;
+      color: #e74c3c;
+      background: rgba(231, 76, 60, 0.05);
+    }
+    
+    .dashboard-tabs {
+      display: flex;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      margin-bottom: 30px;
+      padding-bottom: 10px;
+      overflow-x: auto;
+    }
+    
+    .tab-btn {
+      background: transparent;
+      border: none;
+      color: var(--color-text-muted);
+      padding: 10px 20px;
+      font-family: var(--font-ui);
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.3s;
+      position: relative;
+      white-space: nowrap;
+    }
+    
+    .tab-btn.active {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.03);
+    }
+    
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -11px;
+      left: 0;
+      width: 100%;
+      height: 2px;
+      background-color: var(--color-gold);
+    }
+    
+    .tab-content {
+      display: none;
+    }
+    
+    .tab-content.active {
+      display: block;
+    }
+    
+    /* Config Panel styling */
+    .config-grid {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 40px;
+    }
+    
+    @media (max-width: 900px) {
+      .config-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    .setup-guide {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+      padding: 24px;
+    }
+    
+    .guide-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      color: #fff;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    
+    .guide-step {
+      font-size: 0.85rem;
+      color: var(--color-text-muted);
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+    
+    .guide-step strong {
+      color: #fff;
+    }
+    
+    .guide-step code {
+      background: rgba(255, 255, 255, 0.06);
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: var(--color-gold);
+    }
+    
+    /* Logs Table / Card Styles */
+    .table-container {
+      overflow-x: auto;
+      background: rgba(255, 255, 255, 0.01);
+      border: 1px solid rgba(255, 255, 255, 0.04);
+      border-radius: 12px;
+    }
+    
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+    
+    th {
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--color-gold);
+      text-transform: uppercase;
+      font-size: 0.75rem;
+      letter-spacing: 1.5px;
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    
+    td {
+      padding: 16px 20px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+      color: var(--color-text-main);
+      font-weight: 300;
+    }
+    
+    tr:last-child td {
+      border-bottom: none;
+    }
+    
+    tr:hover td {
+      background: rgba(255, 255, 255, 0.02);
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 40px;
+      color: var(--color-text-muted);
+      font-size: 0.9rem;
+    }
+    
+    .btn-actions {
+      display: flex;
+      gap: 15px;
+      margin-top: 10px;
+    }
+    
+    .btn-secondary {
+      flex: 1;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #fff;
+      padding: 16px;
+      border-radius: 10px;
+      font-family: var(--font-ui);
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      cursor: pointer;
+      font-size: 0.85rem;
+      transition: all 0.3s;
+    }
+    
+    .btn-secondary:hover {
+      border-color: #fff;
+      background: rgba(255, 255, 255, 0.05);
+    }
+    
+    .phone-preview-box {
+      border: 1px solid rgba(197, 168, 128, 0.2);
+      border-radius: 12px;
+      background: rgba(197, 168, 128, 0.02);
+      padding: 20px;
+      margin-top: 20px;
+    }
+    
+    .preview-header {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--color-gold);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .phone-screen {
+      background: #0f1013;
+      border-radius: 8px;
+      border: 1px solid #1c1e24;
+      padding: 15px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+    
+    .push-notification {
+      background: rgba(30, 31, 38, 0.95);
+      border-radius: 10px;
+      padding: 12px;
+      border-left: 4px solid var(--color-gold);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+      font-size: 0.85rem;
+      animation: float-in 0.4s ease-out;
+    }
+    
+    @keyframes float-in {
+      from { transform: translateY(10px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    
+    .notif-app {
+      font-weight: 700;
+      color: var(--color-gold);
+      font-size: 0.75rem;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+    
+    .notif-content {
+      color: #e0e0e6;
+      white-space: pre-line;
+      line-height: 1.4;
+    }
+  </style>
+</head>
+<body class="loading">
+
+  <!-- Minimalist Brand Preloader -->
+  <div id="preloader">
+    <div class="preloader-brand">CONSOLE</div>
+  </div>
+
+  <!-- Drifting Ambient Highlights -->
+  <div class="ambient-glows">
+    <div class="glow-circle"></div>
+    <div class="glow-circle"></div>
+  </div>
+
+  <!-- Floating Navigation -->
+  <header>
+    <a href="index.html" class="triumph-logo">TRIUMPH<span>.</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="motorcycles.html">Showroom</a>
+      <a href="login.html" class="active">Admin Console</a>
+    </nav>
+    <a href="index.html" class="nav-cta">Exit Console</a>
+  </header>
+
+  <div class="admin-wrapper">
+    <!-- 1. LOGIN CARD -->
+    <div class="glass-card" id="login-card">
+      <div class="card-header">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#c5a880" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        <h2 class="card-title">Security <span>Access</span></h2>
+        <p class="card-subtitle">Authorize System Session</p>
+      </div>
+
+      <div class="alert-box alert-danger" id="login-error"></div>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label class="form-label" for="username">Admin Username</label>
+          <input class="form-input" type="text" id="username" required placeholder="Enter username..." autocomplete="username">
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="password">Password Key</label>
+          <input class="form-input" type="password" id="password" required placeholder="Enter secure key..." autocomplete="current-password">
+        </div>
+        <button class="btn-submit" type="submit">Verify Credentials</button>
+      </form>
+
+      <!-- 2FA OTP Form -->
+      <form id="otp-form" style="display: none;">
+        <div class="form-group">
+          <label class="form-label" for="otp-code">2FA Verification Code (OTP)</label>
+          <input class="form-input" type="text" id="otp-code" placeholder="Enter 6-digit OTP code..." autocomplete="one-time-code" maxlength="6" style="letter-spacing: 6px; text-align: center; font-size: 1.5rem; font-weight: bold;">
+          <p style="font-size: 0.75rem; color: var(--color-gold); text-align: center; margin-top: 10px;">The code was sent to your configured device (Email/Telegram/Discord).</p>
+        </div>
+        <button class="btn-submit" type="submit">Confirm 2-Step Login</button>
+        <button class="btn-secondary" type="button" id="btn-cancel-otp" style="margin-top: 10px; width: 100%; border: none; background: transparent; color: var(--color-text-muted);">Cancel</button>
+      </form>
+
+      <div class="auth-tip">
+        To review booking alerts & test notifications, log in with:<br>
+        Username: <code>admin</code> | Key: <code>triumph1200</code>
+      </div>
+    </div>
+
+    <!-- 2. SECURE DASHBOARD CARD (HIDDEN BY DEFAULT) -->
+    <div class="glass-card dashboard-view" id="dashboard-card" style="display: none;">
+      <div class="dashboard-header">
+        <div>
+          <h2 class="card-title" style="text-align: left; margin: 0;">Triumph <span>Console</span></h2>
+          <p class="card-subtitle" style="text-align: left;">Live Control &amp; Mobile Notifications Center</p>
+        </div>
+        <div class="dashboard-user">
+          <div class="user-avatar">A</div>
+          <div>
+            <div style="font-size: 0.9rem; font-weight: 500; color: #fff;">System Admin</div>
+            <div style="font-size: 0.7rem; color: var(--color-gold); text-transform: uppercase; letter-spacing: 1px;">Access Granted</div>
+          </div>
+          <button class="btn-logout" id="logout-btn" style="margin-left: 20px;">Lock Session</button>
+        </div>
+      </div>
+
+      <div class="dashboard-tabs">
+        <button class="tab-btn active" data-tab="notifications">Mobile Alerts Config</button>
+        <button class="tab-btn" data-tab="bookings">Test Ride Bookings (<span id="bookings-count">0</span>)</button>
+        <button class="tab-btn" data-tab="enquiries">Brochure Enquiries (<span id="enquiries-count">0</span>)</button>
+        <button class="tab-btn" data-tab="fleet">Manage Fleet</button>
+        <button class="tab-btn" data-tab="security">Security Options</button>
+      </div>
+
+      <!-- ALERT MESSAGE FOR DASHBOARD ACTIONS -->
+      <div class="alert-box" id="dashboard-alert"></div>
+
+      <!-- TAB 1: NOTIFICATIONS CONFIG -->
+      <div class="tab-content active" id="tab-notifications">
+        <div class="config-grid">
+          <div>
+            <form id="config-form">
+              <h3 style="font-family: var(--font-display); color: #fff; margin-bottom: 20px; font-weight: 500; font-size: 1.4rem;">Channel Integration</h3>
+              
+              <div class="form-group">
+                <label class="form-label" for="discord-webhook">Discord Webhook URL</label>
+                <input class="form-input" type="url" id="discord-webhook" placeholder="https://discord.com/api/webhooks/...">
+                <p style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 6px;">Alerts will post automatically to your server's text channel.</p>
+              </div>
+
+              <div style="border-top: 1px solid rgba(255, 255, 255, 0.05); margin: 25px 0; padding-top: 15px;">
+                <label class="form-label" style="font-size: 0.8rem; margin-bottom: 15px;">Telegram Channel Setup</label>
+                
+                <div class="form-group">
+                  <label class="form-label" for="telegram-token">Telegram Bot Token</label>
+                  <input class="form-input" type="text" id="telegram-token" placeholder="e.g. 123456789:ABCdefGhIJKlmNoPQRsT...">
+                </div>
+
+                <div class="form-group">
+                  <label class="form-label" for="telegram-chat">Telegram Chat ID</label>
+                  <input class="form-input" type="text" id="telegram-chat" placeholder="e.g. 987654321">
+                </div>
+              </div>
+
+              <div style="border-top: 1px solid rgba(255, 255, 255, 0.05); margin: 25px 0; padding-top: 15px;">
+                <label class="form-label" style="font-size: 0.8rem; margin-bottom: 15px;">Email & SMTP Setup (For 2FA & Booking Alerts)</label>
+                
+                <div class="form-group">
+                  <label class="form-label" for="admin-email">Admin Email (Recipient)</label>
+                  <input class="form-input" type="email" id="admin-email" placeholder="admin@example.com">
+                  <p style="font-size: 0.75rem; color: var(--color-text-muted); margin-top: 6px;">Secure 2FA OTP codes and test ride alerts will be mailed here.</p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 3fr 1.2fr; gap: 15px;">
+                  <div class="form-group">
+                    <label class="form-label" for="smtp-host">SMTP Host</label>
+                    <input class="form-input" type="text" id="smtp-host" placeholder="smtp.gmail.com">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="smtp-port">SMTP Port</label>
+                    <input class="form-input" type="text" id="smtp-port" placeholder="587">
+                  </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                  <div class="form-group">
+                    <label class="form-label" for="smtp-user">SMTP Username</label>
+                    <input class="form-input" type="text" id="smtp-user" placeholder="user@gmail.com">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label" for="smtp-pass">SMTP Password</label>
+                    <input class="form-input" type="password" id="smtp-pass" placeholder="••••••••••••••••">
+                  </div>
+                </div>
+              </div>
+
+              <div class="btn-actions">
+                <button class="btn-submit" type="submit" style="margin: 0; flex: 1.2;">Save Configurations</button>
+                <button class="btn-secondary" type="button" id="btn-test-alert" style="margin: 0; flex: 0.8;">Test Connection</button>
+              </div>
+            </form>
+          </div>
+
+          <div>
+            <div class="setup-guide">
+              <h4 class="guide-title">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                Setup Phone Alerts
+              </h4>
+              
+              <div style="margin-bottom: 20px;">
+                <h5 style="color: var(--color-gold); font-size: 0.8rem; text-transform: uppercase; margin-bottom: 8px; font-weight: 600;">Option A: Telegram (Recommended)</h5>
+                <div class="guide-step">1. Open Telegram on your phone and search for <strong>@BotFather</strong>. Send the command <code>/newbot</code> and follow instructions to copy the API Token.</div>
+                <div class="guide-step">2. Search for <strong>@userinfobot</strong> on Telegram and send a message. It will reply with your personal <strong>ID</strong> (this is your Chat ID).</div>
+                <div class="guide-step">3. Press the <strong>Start</strong> button on your new Bot (search your bot's name, click Start) so it can message you.</div>
+                <div class="guide-step">4. Paste the Token and Chat ID here, save, and click <strong>Test Connection</strong>.</div>
+              </div>
+
+              <div>
+                <h5 style="color: var(--color-gold); font-size: 0.8rem; text-transform: uppercase; margin-bottom: 8px; font-weight: 600;">Option B: Discord Webhook</h5>
+                <div class="guide-step">1. In Discord, open your Server Settings -> Integrations -> Webhooks.</div>
+                <div class="guide-step">2. Click "Create Webhook", choose your channel, and click "Copy Webhook URL".</div>
+                <div class="guide-step">3. Paste it here, save, and test!</div>
+              </div>
+            </div>
+
+            <!-- Interactive Live Preview box -->
+            <div class="phone-preview-box">
+              <div class="preview-header">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect><line x1="12" y1="18" x2="12.01" y2="18"></line></svg>
+                Mobile Notification Preview
+              </div>
+              <div class="phone-screen">
+                <div class="push-notification" id="preview-notification">
+                  <div class="notif-app">Telegram / Discord</div>
+                  <div class="notif-content" id="preview-message">🔑 *Triumph Login Alert*
+Admin user successfully logged in at 09:56 AM.
+Device: Web Console</div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 2: BOOKINGS LOG -->
+      <div class="tab-content" id="tab-bookings">
+        <h3 style="font-family: var(--font-display); color: #fff; margin-bottom: 20px; font-weight: 500; font-size: 1.4rem;">Test Ride Bookings</h3>
+        <div class="table-container">
+          <table id="bookings-table">
+            <thead>
+              <tr>
+                <th>Date / Time</th>
+                <th>Client Name</th>
+                <th>Motorcycle</th>
+                <th>Ride Date</th>
+                <th>Location</th>
+                <th>Contact</th>
+              </tr>
+            </thead>
+            <tbody id="bookings-list">
+              <!-- Rendered Dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 3: ENQUIRIES LOG -->
+      <div class="tab-content" id="tab-enquiries">
+        <h3 style="font-family: var(--font-display); color: #fff; margin-bottom: 20px; font-weight: 500; font-size: 1.4rem;">Brochure Enquiries</h3>
+        <div class="table-container">
+          <table id="enquiries-table">
+            <thead>
+              <tr>
+                <th>Date / Time</th>
+                <th>Client Name</th>
+                <th>Motorcycle</th>
+                <th>Email</th>
+                <th>Phone Number</th>
+              </tr>
+            </thead>
+            <tbody id="enquiries-list">
+              <!-- Rendered Dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 4: FLEET MANAGEMENT -->
+      <div class="tab-content" id="tab-fleet">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+          <h3 style="font-family: var(--font-display); color: #fff; margin: 0; font-weight: 500; font-size: 1.4rem;">Fleet Management</h3>
+          <button class="btn-submit" id="btn-add-bike" style="margin: 0; width: auto; padding: 10px 20px; font-size: 0.75rem;">Add Motorcycle</button>
+        </div>
+        <div class="table-container">
+          <table id="fleet-table">
+            <thead>
+              <tr>
+                <th>Image</th>
+                <th>Model Name</th>
+                <th>Category</th>
+                <th>Price</th>
+                <th>Engine / Power</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="fleet-list">
+              <!-- Rendered Dynamically -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- TAB 5: SECURITY OPTIONS -->
+      <div class="tab-content" id="tab-security">
+        <h3 style="font-family: var(--font-display); color: #fff; margin-bottom: 20px; font-weight: 500; font-size: 1.4rem;">Security Settings</h3>
+        <div class="setup-guide" style="max-width: 500px; margin: 0 auto;">
+          <form id="password-form">
+            <div class="form-group">
+              <label class="form-label" for="current-password">Current Password</label>
+              <input class="form-input" type="password" id="current-password" required placeholder="Enter current password...">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="new-password">New Password</label>
+              <input class="form-input" type="password" id="new-password" required placeholder="Enter new password...">
+            </div>
+            <button class="btn-submit" type="submit">Update Password</button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // Fade out preloader
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        const preloader = document.getElementById('preloader');
+        preloader.classList.add('fade-out');
+        document.body.classList.remove('loading');
+      }, 800);
+    });
+
+    // Check if session token exists in localStorage (persistent login mockup)
+    document.addEventListener('DOMContentLoaded', () => {
+      const isLoggedIn = sessionStorage.getItem('adminSession');
+      if (isLoggedIn === 'active') {
+        showDashboard();
+      }
+    });
+
+    // Login Form logic
+    const loginForm = document.getElementById('login-form');
+    const otpForm = document.getElementById('otp-form');
+    const cancelOtpBtn = document.getElementById('btn-cancel-otp');
+    const authTip = document.querySelector('.auth-tip');
+    const loginError = document.getElementById('login-error');
+    
+    let tempUsername = '';
+    let tempPassword = '';
+
+    loginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginError.style.display = 'none';
+      
+      tempUsername = document.getElementById('username').value.trim();
+      tempPassword = document.getElementById('password').value.trim();
+      
+      try {
+        const response = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: tempUsername, password: tempPassword })
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok && result.needsOtp) {
+          // Transition to OTP screen
+          loginForm.style.display = 'none';
+          authTip.style.display = 'none';
+          otpForm.style.display = 'block';
+          loginError.className = 'alert-box alert-success';
+          loginError.textContent = 'OTP verification code sent! Check Email / Telegram / Discord.';
+          loginError.style.display = 'block';
+        } else if (response.ok && result.success) {
+          sessionStorage.setItem('adminSession', 'active');
+          showDashboard();
+          triggerPreviewNotification(`🔑 *Triumph Login Alert*\nAdmin user logged in.\nAlert dispatched to phone!`);
+        } else {
+          loginError.className = 'alert-box alert-danger';
+          loginError.textContent = result.message || 'Invalid Credentials.';
+          loginError.style.display = 'block';
+        }
+      } catch (err) {
+        console.error('Login error:', err);
+        loginError.className = 'alert-box alert-danger';
+        loginError.textContent = 'Server connectivity error.';
+        loginError.style.display = 'block';
+      }
+    });
+
+    otpForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      loginError.style.display = 'none';
+      const otpCode = document.getElementById('otp-code').value.trim();
+      
+      try {
+        const response = await fetch('/api/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: tempUsername, password: tempPassword, otp: otpCode })
+        });
+        
+        const result = await response.json();
+        
+        if (response.ok && result.success) {
+          sessionStorage.setItem('adminSession', 'active');
+          showDashboard();
+          triggerPreviewNotification(`🔑 *Triumph Login Alert*\nAdmin user successfully logged in after 2FA verification.`);
+        } else {
+          loginError.className = 'alert-box alert-danger';
+          loginError.textContent = result.message || 'Invalid or expired OTP.';
+          loginError.style.display = 'block';
+        }
+      } catch (err) {
+        console.error('OTP submission error:', err);
+        loginError.className = 'alert-box alert-danger';
+        loginError.textContent = 'Server connection error during 2FA.';
+        loginError.style.display = 'block';
+      }
+    });
+
+    cancelOtpBtn.addEventListener('click', () => {
+      otpForm.style.display = 'none';
+      loginForm.style.display = 'block';
+      authTip.style.display = 'block';
+      loginError.style.display = 'none';
+      document.getElementById('otp-code').value = '';
+    });
+
+    // Show Dashboard panels
+    async function showDashboard() {
+      document.getElementById('login-card').style.display = 'none';
+      document.getElementById('dashboard-card').style.display = 'block';
+      
+      // Fetch initial configs, logs, and fleet
+      await loadConfig();
+      await fetchLogs();
+      await fetchFleet();
+    }
+
+    // Logout logic
+    document.getElementById('logout-btn').addEventListener('click', () => {
+      sessionStorage.removeItem('adminSession');
+      location.reload();
+    });
+
+    // Switch Tabs
+    const tabButtons = document.querySelectorAll('.tab-btn');
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        
+        const targetTab = btn.getAttribute('data-tab');
+        const contents = document.querySelectorAll('.tab-content');
+        contents.forEach(c => c.classList.remove('active'));
+        document.getElementById(`tab-${targetTab}`).classList.add('active');
+      });
+    });
+
+    // Fetch live configurations from backend
+    async function loadConfig() {
+      try {
+        const response = await fetch('/api/config');
+        if (response.ok) {
+          const config = await response.json();
+          document.getElementById('discord-webhook').value = config.DISCORD_WEBHOOK_URL || '';
+          document.getElementById('telegram-token').value = config.TELEGRAM_BOT_TOKEN || '';
+          document.getElementById('telegram-chat').value = config.TELEGRAM_CHAT_ID || '';
+          document.getElementById('smtp-host').value = config.SMTP_HOST || '';
+          document.getElementById('smtp-port').value = config.SMTP_PORT || '587';
+          document.getElementById('smtp-user').value = config.SMTP_USER || '';
+          document.getElementById('smtp-pass').value = config.SMTP_PASS || '';
+          document.getElementById('admin-email').value = config.ADMIN_EMAIL || '';
+        }
+      } catch (err) {
+        console.error('Error fetching config:', err);
+      }
+    }
+
+    // Save configurations to backend
+    const configForm = document.getElementById('config-form');
+    const dashboardAlert = document.getElementById('dashboard-alert');
+    
+    configForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showDashboardAlert('', 'none');
+      
+      const discord = document.getElementById('discord-webhook').value.trim();
+      const tgToken = document.getElementById('telegram-token').value.trim();
+      const tgChat = document.getElementById('telegram-chat').value.trim();
+      const smtpHost = document.getElementById('smtp-host').value.trim();
+      const smtpPort = document.getElementById('smtp-port').value.trim();
+      const smtpUser = document.getElementById('smtp-user').value.trim();
+      const smtpPass = document.getElementById('smtp-pass').value.trim();
+      const adminEmail = document.getElementById('admin-email').value.trim();
+      
+      try {
+        const response = await fetch('/api/config', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            DISCORD_WEBHOOK_URL: discord,
+            TELEGRAM_BOT_TOKEN: tgToken,
+            TELEGRAM_CHAT_ID: tgChat,
+            SMTP_HOST: smtpHost,
+            SMTP_PORT: smtpPort,
+            SMTP_USER: smtpUser,
+            SMTP_PASS: smtpPass,
+            ADMIN_EMAIL: adminEmail
+          })
+        });
+        
+        const result = await response.json();
+        if (response.ok && result.success) {
+          showDashboardAlert('Configuration updated successfully!', 'success');
+          triggerPreviewNotification(`⚙️ *Triumph System Alert*\nConfiguration keys modified successfully.`);
+        } else {
+          showDashboardAlert(result.message || 'Error saving settings.', 'danger');
+        }
+      } catch (err) {
+        showDashboardAlert('Failed to connect to Server API.', 'danger');
+      }
+    });
+
+    // Send Test Alert
+    document.getElementById('btn-test-alert').addEventListener('click', async () => {
+      showDashboardAlert('', 'none');
+      try {
+        const response = await fetch('/api/test-alert', { method: 'POST' });
+        const result = await response.json();
+        
+        if (response.ok && result.success) {
+          showDashboardAlert('Test Alert Dispatched! Check your phone.', 'success');
+          triggerPreviewNotification(`🔔 *Triumph Test Notification*\nYour phone is now successfully linked to the Triumph Dashboard!`);
+        } else {
+          showDashboardAlert(result.message || 'Failed to send test alert.', 'danger');
+        }
+      } catch (err) {
+        showDashboardAlert('Failed to dispatch test. Verify backend connection.', 'danger');
+      }
+    });
+
+    // Helper to display dashboard feedback banners
+    function showDashboardAlert(message, type) {
+      dashboardAlert.className = 'alert-box';
+      if (type === 'none') {
+        dashboardAlert.style.display = 'none';
+        return;
+      }
+      
+      dashboardAlert.classList.add(`alert-${type}`);
+      dashboardAlert.textContent = message;
+      dashboardAlert.style.display = 'block';
+      
+      // Auto fade alert after 5 seconds
+      setTimeout(() => {
+        dashboardAlert.style.display = 'none';
+      }, 5000);
+    }
+
+    // Trigger visual notification mockup in screen preview
+    function triggerPreviewNotification(message) {
+      const msgBox = document.getElementById('preview-message');
+      msgBox.textContent = message;
+      
+      // Restart CSS animation
+      const notif = document.getElementById('preview-notification');
+      notif.style.animation = 'none';
+      void notif.offsetWidth; // Trigger reflow
+      notif.style.animation = 'float-in 0.4s ease-out';
+    }
+
+    // Fetch and display bookings/enquiries logs
+    async function fetchLogs() {
+      try {
+        // Fetch Bookings
+        const bookingRes = await fetch('/api/bookings');
+        const bookings = await bookingRes.json();
+        document.getElementById('bookings-count').textContent = bookings.length;
+        
+        const bookingsList = document.getElementById('bookings-list');
+        bookingsList.innerHTML = '';
+        
+        if (bookings.length === 0) {
+          bookingsList.innerHTML = `<tr><td colspan="6" class="empty-state">No test ride bookings logged yet.</td></tr>`;
+        } else {
+          // Sort reverse chronologically
+          bookings.slice().reverse().forEach(b => {
+            const tr = document.createElement('tr');
+            const localTime = new Date(b.timestamp).toLocaleString();
+            tr.innerHTML = `
+              <td style="font-weight: 500; font-size: 0.8rem; white-space: nowrap;">${localTime}</td>
+              <td>${escapeHTML(b.name)}</td>
+              <td style="color: var(--color-gold); font-weight: 500;">${escapeHTML(b.bike)}</td>
+              <td>${escapeHTML(b.date)}</td>
+              <td>${escapeHTML(b.location)}</td>
+              <td style="font-size: 0.85rem; white-space: nowrap;">
+                <div>📞 ${escapeHTML(b.phone)}</div>
+                <div style="opacity: 0.5; font-size: 0.75rem;">✉️ ${escapeHTML(b.email)}</div>
+              </td>
+            `;
+            bookingsList.appendChild(tr);
+          });
+        }
+
+        // Fetch Enquiries
+        const enquiryRes = await fetch('/api/enquiries');
+        const enquiries = await enquiryRes.json();
+        document.getElementById('enquiries-count').textContent = enquiries.length;
+        
+        const enquiriesList = document.getElementById('enquiries-list');
+        enquiriesList.innerHTML = '';
+        
+        if (enquiries.length === 0) {
+          enquiriesList.innerHTML = `<tr><td colspan="5" class="empty-state">No brochure inquiries logged yet.</td></tr>`;
+        } else {
+          enquiries.slice().reverse().forEach(e => {
+            const tr = document.createElement('tr');
+            const localTime = new Date(e.timestamp).toLocaleString();
+            tr.innerHTML = `
+              <td style="font-weight: 500; font-size: 0.8rem; white-space: nowrap;">${localTime}</td>
+              <td>${escapeHTML(e.name)}</td>
+              <td style="color: var(--color-gold); font-weight: 500;">${escapeHTML(e.bike)}</td>
+              <td>${escapeHTML(e.email)}</td>
+              <td>${escapeHTML(e.phone)}</td>
+            `;
+            enquiriesList.appendChild(tr);
+          });
+        }
+      } catch (err) {
+        console.error('Error fetching admin logs:', err);
+      }
+    }
+
+    // Fetch and display fleet list
+    async function fetchFleet() {
+      try {
+        const response = await fetch('/api/bikes');
+        if (!response.ok) return;
+        const bikes = await response.json();
+        
+        const fleetList = document.getElementById('fleet-list');
+        fleetList.innerHTML = '';
+        
+        if (bikes.length === 0) {
+          fleetList.innerHTML = `<tr><td colspan="6" class="empty-state">No motorcycles in fleet database.</td></tr>`;
+        } else {
+          bikes.forEach(bike => {
+            const tr = document.createElement('tr');
+            tr.innerHTML = `
+              <td><img src="${escapeHTML(bike.img)}" alt="${escapeHTML(bike.name)}" style="height: 40px; border-radius: 4px; object-fit: contain;"></td>
+              <td style="font-weight: 500; color: #fff;">${escapeHTML(bike.name)}</td>
+              <td>${escapeHTML(bike.category)}</td>
+              <td style="color: var(--color-gold); font-weight: 500;">${escapeHTML(bike.price)}</td>
+              <td style="font-size: 0.8rem;">${escapeHTML(bike.engine ? bike.engine.substring(0, 30) : '')}... / ${escapeHTML(bike.power || '')}</td>
+              <td>
+                <div style="display: flex; gap: 10px;">
+                  <button class="btn-logout edit-bike-btn" data-id="${escapeHTML(bike.id)}" style="padding: 4px 10px; font-size: 0.7rem; border-color: var(--color-gold); color: var(--color-gold); height: auto; margin: 0;">Edit</button>
+                  <button class="btn-logout delete-bike-btn" data-id="${escapeHTML(bike.id)}" style="padding: 4px 10px; font-size: 0.7rem; border-color: #e74c3c; color: #e74c3c; height: auto; margin: 0;">Delete</button>
+                </div>
+              </td>
+            `;
+            fleetList.appendChild(tr);
+          });
+          
+          // Bind edit buttons
+          document.querySelectorAll('.edit-bike-btn').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              const id = btn.getAttribute('data-id');
+              await openBikeModal(id);
+            });
+          });
+          
+          // Bind delete buttons
+          document.querySelectorAll('.delete-bike-btn').forEach(btn => {
+            btn.addEventListener('click', async () => {
+              const id = btn.getAttribute('data-id');
+              if (confirm(`Are you sure you want to remove this vehicle from the fleet?`)) {
+                await deleteBike(id);
+              }
+            });
+          });
+        }
+      } catch (err) {
+        console.error('Error fetching fleet:', err);
+      }
+    }
+
+    // Modal Operations
+    const bikeModal = document.getElementById('bike-modal');
+    const closeBikeModal = document.getElementById('close-modal-btn');
+    const bikeForm = document.getElementById('bike-form');
+    const modalTitle = document.getElementById('modal-title');
+    
+    async function openBikeModal(id = null) {
+      bikeForm.reset();
+      document.getElementById('bike-id').value = '';
+      
+      if (id) {
+        // Edit Mode
+        modalTitle.innerHTML = 'Edit <span>Motorcycle</span>';
+        try {
+          const response = await fetch(`/api/bikes/${id}`);
+          if (response.ok) {
+            const bike = await response.json();
+            document.getElementById('bike-id').value = bike.id;
+            document.getElementById('bike-name').value = bike.name || '';
+            document.getElementById('bike-category').value = bike.category || 'Classics';
+            document.getElementById('bike-price').value = bike.price || '';
+            document.getElementById('bike-image').value = bike.img || 'triumph_speed_400.png';
+            document.getElementById('bike-engine').value = bike.engine || '';
+            document.getElementById('bike-power').value = bike.power || '';
+            document.getElementById('bike-torque').value = bike.torque || '';
+            document.getElementById('bike-gears').value = bike.gears || '';
+            document.getElementById('bike-weight').value = bike.weight || '';
+            document.getElementById('bike-seatHeight').value = bike.dimensions ? (bike.dimensions.seatHeight || '') : '';
+            document.getElementById('bike-fuelCapacity').value = bike.dimensions ? (bike.dimensions.fuelCapacity || '') : '';
+            document.getElementById('bike-wheelbase').value = bike.dimensions ? (bike.dimensions.wheelbase || '') : '';
+            document.getElementById('bike-description').value = bike.description || '';
+            document.getElementById('bike-features').value = bike.features ? bike.features.join('\n') : '';
+          }
+        } catch (err) {
+          console.error('Error loading bike data for edit:', err);
+        }
+      } else {
+        // Add Mode
+        modalTitle.innerHTML = 'Add <span>Motorcycle</span>';
+      }
+      
+      bikeModal.style.display = 'flex';
+    }
+
+    closeBikeModal.addEventListener('click', () => {
+      bikeModal.style.display = 'none';
+    });
+    
+    bikeModal.addEventListener('click', (e) => {
+      if (e.target === bikeModal) {
+        bikeModal.style.display = 'none';
+      }
+    });
+
+    document.getElementById('btn-add-bike').addEventListener('click', () => {
+      openBikeModal();
+    });
+
+    bikeForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('bike-id').value;
+      
+      const payload = {
+        name: document.getElementById('bike-name').value.trim(),
+        category: document.getElementById('bike-category').value,
+        price: document.getElementById('bike-price').value.trim(),
+        img: document.getElementById('bike-image').value,
+        engine: document.getElementById('bike-engine').value.trim(),
+        power: document.getElementById('bike-power').value.trim(),
+        torque: document.getElementById('bike-torque').value.trim(),
+        gears: document.getElementById('bike-gears').value.trim(),
+        weight: document.getElementById('bike-weight').value.trim(),
+        description: document.getElementById('bike-description').value.trim(),
+        features: document.getElementById('bike-features').value.trim().split('\n').map(f => f.trim()).filter(f => f),
+        dimensions: {
+          seatHeight: document.getElementById('bike-seatHeight').value.trim(),
+          fuelCapacity: document.getElementById('bike-fuelCapacity').value.trim(),
+          wheelbase: document.getElementById('bike-wheelbase').value.trim()
+        }
+      };
+      
+      const url = id ? `/api/bikes/${id}` : '/api/bikes';
+      const method = id ? 'PUT' : 'POST';
+      
+      try {
+        const response = await fetch(url, {
+          method: method,
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        
+        const result = await response.json();
+        if (response.ok && result.success) {
+          bikeModal.style.display = 'none';
+          showDashboardAlert(result.message || 'Motorcycle successfully saved.', 'success');
+          await fetchFleet();
+        } else {
+          alert(result.message || 'Error saving motorcycle data.');
+        }
+      } catch (err) {
+        console.error('Error saving bike:', err);
+        alert('Server connection error. Failed to save motorcycle specs.');
+      }
+    });
+
+    async function deleteBike(id) {
+      try {
+        const response = await fetch(`/api/bikes/${id}`, { method: 'DELETE' });
+        const result = await response.json();
+        if (response.ok && result.success) {
+          showDashboardAlert('Motorcycle successfully deleted from the fleet.', 'success');
+          await fetchFleet();
+        } else {
+          showDashboardAlert(result.message || 'Failed to delete motorcycle.', 'danger');
+        }
+      } catch (err) {
+        console.error('Error deleting bike:', err);
+        showDashboardAlert('Connection error. Failed to delete.', 'danger');
+      }
+    }
+
+    // Password Update Form logic
+    const passwordForm = document.getElementById('password-form');
+    passwordForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      showDashboardAlert('', 'none');
+      
+      const currentPassword = document.getElementById('current-password').value.trim();
+      const newPassword = document.getElementById('new-password').value.trim();
+      
+      try {
+        const response = await fetch('/api/password', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ currentPassword, newPassword })
+        });
+        
+        const result = await response.json();
+        if (response.ok && result.success) {
+          showDashboardAlert('Password successfully updated!', 'success');
+          passwordForm.reset();
+        } else {
+          showDashboardAlert(result.message || 'Error changing password.', 'danger');
+        }
+      } catch (err) {
+        showDashboardAlert('Connection error changing password.', 'danger');
+      }
+    });
+
+    function escapeHTML(str) {
+      if (!str) return '';
+      return str.replace(/[&<>'"]/g, 
+        tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', "'": '&#39;', '"': '&quot;' }[tag] || tag)
+      );
+    }
+  </script>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <div class="mobile-bottom-nav">
+    <a href="index.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <span>Home</span>
+    </a>
+    <a href="motorcycles.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+      <span>Showroom</span>
+    </a>
+    <a href="quiz.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      <span>Matcher</span>
+    </a>
+    <a href="merchandise.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+      <span>Gear</span>
+    </a>
+    <a href="login.html" class="mobile-nav-item active">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <span>Console</span>
+    </a>
+  </div>
+
+  <script src="app-chatbot.js"></script>
+</body>
+</html>

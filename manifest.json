@@ -1,0 +1,16 @@
+{
+  "name": "Triumph Motorcycles | For the Ride",
+  "short_name": "Triumph",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#070708",
+  "theme_color": "#c5a880",
+  "description": "Premium luxury showroom and control console for Triumph Motorcycles.",
+  "icons": [
+    {
+      "src": "triumph_speed_400.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

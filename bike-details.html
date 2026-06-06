@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Triumph Motorcycles | Model Specifications</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .details-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    
+    .breadcrumb-nav {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--color-text-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    .breadcrumb-nav a {
+      color: var(--color-text-muted);
+      text-decoration: none;
+      transition: color 0.3s;
+    }
+
+    .breadcrumb-nav a:hover {
+      color: #fff;
+    }
+
+    .breadcrumb-nav span {
+      margin: 0 8px;
+    }
+
+    .details-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 5rem;
+      align-items: start;
+      margin-bottom: 5rem;
+    }
+
+    .details-gallery {
+      position: relative;
+      background: radial-gradient(circle at center, rgba(197, 168, 128, 0.04) 0%, transparent 65%);
+      border: 1px solid var(--color-border);
+      border-radius: 20px;
+      height: 480px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      position: sticky;
+      top: 100px;
+    }
+
+    .details-underglow {
+      position: absolute;
+      bottom: 80px;
+      width: 65%;
+      height: 25px;
+      border-radius: 50%;
+      background-color: var(--theme-accent);
+      filter: blur(35px);
+      opacity: 0.3;
+    }
+
+    .details-img {
+      max-width: 85%;
+      max-height: 340px;
+      object-fit: contain;
+      filter: drop-shadow(0 15px 30px rgba(0,0,0,0.6));
+      z-index: 5;
+    }
+
+    .details-info {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .details-price-badge {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 500;
+      color: var(--theme-accent);
+      margin-bottom: 1.5rem;
+    }
+
+    .details-description {
+      font-size: 1.05rem;
+      color: var(--color-text-muted);
+      font-weight: 300;
+      margin-bottom: 2.5rem;
+      line-height: 1.7;
+    }
+
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 2.5rem;
+      background: var(--color-bg-panel);
+      border: 1px solid var(--color-border);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .specs-table td {
+      padding: 16px 24px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      font-size: 0.9rem;
+    }
+
+    .specs-table tr:last-child td {
+      border-bottom: none;
+    }
+
+    .specs-table td.label {
+      color: var(--color-text-muted);
+      font-weight: 500;
+      width: 40%;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-size: 0.75rem;
+    }
+
+    .specs-table td.val {
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .features-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 3rem;
+    }
+
+    .feature-item {
+      display: flex;
+      align-items: start;
+      gap: 12px;
+      font-size: 0.95rem;
+      font-weight: 300;
+      color: var(--color-text-main);
+    }
+
+    .feature-check {
+      color: var(--theme-accent);
+      margin-top: 4px;
+    }
+
+    .features-heading {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 500;
+      margin-bottom: 1.2rem;
+      border-bottom: 1px solid var(--color-border);
+      padding-bottom: 8px;
+    }
+
+    .actions-deck {
+      display: flex;
+      gap: 15px;
+    }
+
+    .no-bike-wrapper {
+      text-align: center;
+      padding: 120px 0;
+      color: var(--color-text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Floating Navigation -->
+  <header>
+    <a href="index.html" class="triumph-logo">TRIUMPH<span>.</span></a>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="motorcycles.html">Showroom</a>
+      <a href="quiz.html">Ride Matcher</a>
+      <a href="merchandise.html">Gear &amp; Parts</a>
+      <a href="login.html">Console</a>
+    </nav>
+    <a href="#" class="nav-cta" id="global-book-btn">Book Now</a>
+  </header>
+
+  <!-- Dynamic Details Frame -->
+  <section id="details-section">
+    <div class="details-container" id="details-view-box">
+      <!-- Loading loader -->
+      <div class="no-bike-wrapper">Loading technical data...</div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-top">
+      <div class="footer-info">
+        <a href="index.html" class="triumph-logo">TRIUMPH<span>.</span></a>
+        <p class="footer-desc">Precision engineering, racing heritage, and design excellence since 1902. Crafted for the ultimate ride.</p>
+      </div>
+      <div>
+        <h4 class="footer-column-title">Motorcycles</h4>
+        <div class="footer-links">
+          <a href="motorcycles.html?cat=Roadsters">Roadsters</a>
+          <a href="motorcycles.html?cat=Classics">Modern Classics</a>
+          <a href="motorcycles.html?cat=Adventure">Adventure</a>
+          <a href="motorcycles.html?cat=Rocket+3">Rocket 3</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-column-title">Experience</h4>
+        <div class="footer-links">
+          <a href="#">Racing Heritage</a>
+          <a href="#">Factory Tours</a>
+          <a href="#">Triumph School</a>
+          <a href="#">Latest News</a>
+        </div>
+      </div>
+      <div>
+        <h4 class="footer-column-title">Support</h4>
+        <div class="footer-links">
+          <a href="#">Dealer Locator</a>
+          <a href="#" class="booking-trigger">Book Test Ride</a>
+          <a href="#" class="enquiry-trigger">Accessories</a>
+          <a href="#">Contact Us</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="copyright">© 2026 Triumph Motorcycles. All Rights Reserved.</div>
+      <div class="footer-legal-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cookie Policy</a>
+        <a href="#">CSR Policy</a>
+        <a href="#">Terms & Conditions</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Booking Modal -->
+  <div class="modal-overlay" id="booking-modal">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="close-booking">&times;</button>
+      <h3 class="modal-title">Book an Experience</h3>
+      <p class="modal-sub">Confirm a test ride with your local dealer.</p>
+      <form class="modal-form" id="booking-form">
+        <div class="form-group">
+          <label for="book-name">Your Name</label>
+          <input type="text" id="book-name" required placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label for="book-email">Email Address</label>
+          <input type="email" id="book-email" required placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label for="book-phone">Phone Number</label>
+          <input type="tel" id="book-phone" required placeholder="+91 99999 99999">
+        </div>
+        <div class="form-group">
+          <label for="book-bike">Select Bike</label>
+          <select id="book-bike" required>
+            <!-- Dynamically populated from database -->
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="book-date">Preferred Date</label>
+          <input type="date" id="book-date" required>
+        </div>
+        <div class="form-group">
+          <label for="book-location">Dealer Location</label>
+          <input type="text" id="book-location" required placeholder="City/State">
+        </div>
+        <button type="submit" class="btn-luxury solid" style="width: 100%; border: none;">Confirm Booking</button>
+      </form>
+      <div class="modal-success-msg" id="booking-success-msg">
+        <h4>Booking Confirmed!</h4>
+        <p>Your session slot has been registered. We sent details to your inbox.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Enquiry Modal -->
+  <div class="modal-overlay" id="enquiry-modal">
+    <div class="modal-card">
+      <button class="modal-close-btn" id="close-enquiry">&times;</button>
+      <h3 class="modal-title">Enquire Brochure</h3>
+      <p class="modal-sub">Receive full specs and pricing sheets in your inbox.</p>
+      <form class="modal-form" id="enquiry-form">
+        <div class="form-group">
+          <label for="enq-name">Your Name</label>
+          <input type="text" id="enq-name" required placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label for="enq-email">Email Address</label>
+          <input type="email" id="enq-email" required placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label for="enq-phone">Phone Number</label>
+          <input type="tel" id="enq-phone" required placeholder="+91 99999 99999">
+        </div>
+        <div class="form-group">
+          <label for="enq-bike">Model of Interest</label>
+          <select id="enq-bike" required>
+            <!-- Dynamically populated from database -->
+          </select>
+        </div>
+        <button type="submit" class="btn-luxury solid" style="width: 100%; border: none;">Submit Inquiry</button>
+      </form>
+      <div class="modal-success-msg" id="enquiry-success-msg">
+        <h4>Request Submitted</h4>
+        <p>A consultant will contact you via email shortly.</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const detailsBox = document.getElementById('details-view-box');
+      
+      const bookingModal = document.getElementById('booking-modal');
+      const closeBookingBtn = document.getElementById('close-booking');
+      const bookingForm = document.getElementById('booking-form');
+      const bookingSuccessMsg = document.getElementById('booking-success-msg');
+
+      const enquiryModal = document.getElementById('enquiry-modal');
+      const closeEnquiryBtn = document.getElementById('close-enquiry');
+      const enquiryForm = document.getElementById('enquiry-form');
+      const enquirySuccessMsg = document.getElementById('enquiry-success-msg');
+
+      // 1. Get model from URL
+      const urlParams = new URLSearchParams(window.location.search);
+      const modelId = urlParams.get('model');
+
+      if (!modelId) {
+        detailsBox.innerHTML = '<div class="no-bike-wrapper">Error: No motorcycle model specified. <br><br> <a href="motorcycles.html" class="btn-luxury solid">Back to Showroom</a></div>';
+        return;
+      }
+
+      // Fetch all bikes to populate dropdown options first
+      async function populateDropdowns() {
+        try {
+          const response = await fetch('/api/bikes');
+          const bikes = await response.json();
+          const bookSelect = document.getElementById('book-bike');
+          const enqSelect = document.getElementById('enq-bike');
+          
+          if (bookSelect) {
+            bookSelect.innerHTML = '';
+            bikes.forEach(b => {
+              const opt = document.createElement('option');
+              opt.value = b.name;
+              opt.innerText = b.name;
+              bookSelect.appendChild(opt);
+            });
+          }
+          
+          if (enqSelect) {
+            enqSelect.innerHTML = '';
+            bikes.forEach(b => {
+              const opt = document.createElement('option');
+              opt.value = b.name;
+              opt.innerText = b.name;
+              enqSelect.appendChild(opt);
+            });
+          }
+        } catch (err) {
+          console.error('Failed to populate dropdown options:', err);
+        }
+      }
+
+      // 2. Fetch specific bike specifications
+      async function fetchBikeDetails() {
+        try {
+          await populateDropdowns();
+          const response = await fetch(`/api/bikes/${modelId}`);
+          
+          if (!response.ok) {
+            detailsBox.innerHTML = '<div class="no-bike-wrapper">Error 404: Motorcycle model not found in the database. <br><br> <a href="motorcycles.html" class="btn-luxury solid">Back to Showroom</a></div>';
+            return;
+          }
+
+          const bike = await response.json();
+          renderBikeDetails(bike);
+        } catch (error) {
+          console.error(error);
+          detailsBox.innerHTML = '<div class="no-bike-wrapper">Failed to connect to full-stack API. Check server logs.</div>';
+        }
+      }
+
+      function renderBikeDetails(bike) {
+        // Update browser document title
+        document.title = `Triumph Motorcycles | ${bike.name}`;
+
+        // Create HTML layout
+        let featuresHTML = '';
+        bike.features.forEach(f => {
+          featuresHTML += `
+            <div class="feature-item">
+              <span class="feature-check">✓</span>
+              <span>${f}</span>
+            </div>
+          `;
+        });
+
+        detailsBox.innerHTML = `
+          <!-- Breadcrumbs -->
+          <div class="breadcrumb-nav">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="motorcycles.html">Motorcycles</a>
+            <span>/</span>
+            <a href="motorcycles.html?cat=${bike.category}">${bike.category}</a>
+            <span>/</span>
+            <span style="color: #fff;">${bike.name}</span>
+          </div>
+
+          <div class="details-grid">
+            <!-- Left Side: Image Gallery visual -->
+            <div class="details-gallery" style="position: relative; flex-direction: column; height: auto; padding: 40px 20px;">
+              <div class="details-underglow" id="details-glow"></div>
+              <img src="${bike.img}" alt="${bike.name}" class="details-img" id="detail-bike-image" style="cursor: grab; transition: transform 0.1s ease; max-width: 90%;">
+              <div style="font-size: 0.7rem; color: var(--color-text-muted); text-transform: uppercase; letter-spacing: 1.5px; margin-top: 15px;">
+                Drag left/right to rotate 360° concept
+              </div>
+              
+              <!-- Color picker swatches -->
+              <div style="margin-top: 30px; text-align: center;">
+                <span class="form-label" style="font-size: 0.75rem; margin-bottom: 10px;">Select Color Stance</span>
+                <div style="display: flex; gap: 12px; justify-content: center;">
+                  <div class="swatch swatch-gold active" data-color="gold" style="border-radius:50%; width: 24px; height: 24px; cursor: pointer; border: 2px solid #fff;"></div>
+                  <div class="swatch swatch-platinum" data-color="platinum" style="border-radius:50%; width: 24px; height: 24px; cursor: pointer; border: 2px solid transparent;"></div>
+                  <div class="swatch swatch-titanium" data-color="titanium" style="border-radius:50%; width: 24px; height: 24px; cursor: pointer; border: 2px solid transparent;"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Side: Spec details -->
+            <div class="details-info">
+              <span class="section-tag">${bike.category}</span>
+              <h2 class="section-title" style="margin-bottom: 8px;">${bike.name}</h2>
+              <div class="details-price-badge">
+                <span id="display-total-price">${bike.price}</span> 
+                <span style="font-size: 0.85rem; font-weight: 300; color: var(--color-text-muted);">Est. Total Price</span>
+              </div>
+              
+              <p class="details-description">${bike.description}</p>
+
+              <!-- Web Audio Engine Sound Widget -->
+              <div class="glass-card" style="margin-bottom: 30px; padding: 20px; border-color: rgba(197, 168, 128, 0.15);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                  <span class="form-label" style="margin: 0; font-size: 0.75rem;">Engine Sound Simulator</span>
+                  <span style="font-size: 0.7rem; color: var(--color-gold); text-transform: uppercase; font-weight: 600;">Live Web Audio</span>
+                </div>
+                <div style="display: flex; gap: 15px; align-items: center;">
+                  <button id="btn-engine-sound" class="btn-quiz" style="padding: 10px 20px; font-size: 0.75rem; margin: 0; background: var(--color-gold); color: #000; font-weight: 600; border: none; cursor: pointer;">Start Engine</button>
+                  <div style="flex: 1;">
+                    <label class="form-label" style="font-size: 0.65rem; margin-bottom: 4px;" for="audio-throttle-range">Throttle (RPM)</label>
+                    <input type="range" id="audio-throttle-range" min="1000" max="6000" value="1500" style="width: 100%; accent-color: var(--color-gold); cursor: pointer;" disabled>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Accessories Configurator -->
+              <div class="glass-card" style="margin-bottom: 30px; padding: 24px; border-color: rgba(197, 168, 128, 0.15);">
+                <span class="form-label" style="font-size: 0.8rem; margin-bottom: 15px;">Configure Custom Accessories</span>
+                <div style="display: flex; flex-direction: column; gap: 12px;">
+                  <label style="display: flex; align-items: center; gap: 10px; font-size: 0.85rem; cursor: pointer; font-weight: 300;">
+                    <input type="checkbox" class="accessory-chk" data-price="12000" style="accent-color: var(--color-gold);">
+                    Leather Pannier Bags (+ ₹ 12,000)
+                  </label>
+                  <label style="display: flex; align-items: center; gap: 10px; font-size: 0.85rem; cursor: pointer; font-weight: 300;">
+                    <input type="checkbox" class="accessory-chk" data-price="4500" style="accent-color: var(--color-gold);">
+                    High Touring Windscreen (+ ₹ 4,500)
+                  </label>
+                  <label style="display: flex; align-items: center; gap: 10px; font-size: 0.85rem; cursor: pointer; font-weight: 300;">
+                    <input type="checkbox" class="accessory-chk" data-price="6800" style="accent-color: var(--color-gold);">
+                    Radiator & Sump Protection (+ ₹ 6,800)
+                  </label>
+                  <label style="display: flex; align-items: center; gap: 10px; font-size: 0.85rem; cursor: pointer; font-weight: 300;">
+                    <input type="checkbox" class="accessory-chk" data-price="24000" style="accent-color: var(--color-gold);">
+                    Arrow Slip-On Sport Exhaust (+ ₹ 24,000)
+                  </label>
+                </div>
+              </div>
+
+              <!-- Quick Specs Table -->
+              <table class="specs-table">
+                <tr>
+                  <td class="label">Engine Type</td>
+                  <td class="val">${bike.engine}</td>
+                </tr>
+                <tr>
+                  <td class="label">Peak Power</td>
+                  <td class="val">${bike.power}</td>
+                </tr>
+                <tr>
+                  <td class="label">Max Torque</td>
+                  <td class="val">${bike.torque}</td>
+                </tr>
+                <tr>
+                  <td class="label">Wet Weight</td>
+                  <td class="val">${bike.weight}</td>
+                </tr>
+                <tr>
+                  <td class="label">Seat Height</td>
+                  <td class="val">${bike.dimensions.seatHeight}</td>
+                </tr>
+                <tr>
+                  <td class="label">Fuel Capacity</td>
+                  <td class="val">${bike.dimensions.fuelCapacity}</td>
+                </tr>
+              </table>
+
+              <!-- Features list -->
+              <h3 class="features-heading">Key Features</h3>
+              <div class="features-list">
+                ${featuresHTML}
+              </div>
+
+              <!-- Button actions -->
+              <div class="actions-deck" style="margin-top: 30px;">
+                <a href="#" class="btn-luxury solid" id="bike-book-trigger" style="text-decoration: none;">Book Test Ride</a>
+                <button class="btn-luxury outline" id="btn-ar-trigger" style="cursor: pointer; background: transparent;">View in Garage (AR)</button>
+              </div>
+            </div>
+          </div>
+        `;
+
+        // Bind triggers specific to this dynamically rendered bike
+        document.getElementById('bike-book-trigger').addEventListener('click', (e) => {
+          e.preventDefault();
+          document.getElementById('book-bike').value = bike.name;
+          openModal(bookingModal);
+        });
+
+        // 1. Dynamic Accessories Price Calculator
+        const basePriceLakhs = parseFloat(bike.price.replace(/[^\d.]/g, '')) || 0;
+        const basePriceRupees = basePriceLakhs * 100000;
+        
+        function updatePriceDisplay() {
+          let total = basePriceRupees;
+          document.querySelectorAll('.accessory-chk:checked').forEach(chk => {
+            total += parseFloat(chk.dataset.price);
+          });
+          const totalLakhs = total / 100000;
+          document.getElementById('display-total-price').textContent = `₹ ${totalLakhs.toFixed(2)} Lakh`;
+        }
+        
+        document.querySelectorAll('.accessory-chk').forEach(chk => {
+          chk.addEventListener('change', updatePriceDisplay);
+        });
+
+        // 2. 360 Horizontal Swipe Rotation simulation
+        const bikeImage = document.getElementById('detail-bike-image');
+        let isDraggingImg = false;
+        let startX = 0;
+        
+        bikeImage.addEventListener('mousedown', (e) => {
+          isDraggingImg = true;
+          startX = e.clientX;
+          bikeImage.style.cursor = 'grabbing';
+        });
+        
+        window.addEventListener('mousemove', (e) => {
+          if (!isDraggingImg) return;
+          const deltaX = e.clientX - startX;
+          bikeImage.style.transform = `rotateY(${deltaX * 0.25}deg) scale(1.02)`;
+        });
+        
+        window.addEventListener('mouseup', () => {
+          if (isDraggingImg) {
+            isDraggingImg = false;
+            bikeImage.style.cursor = 'grab';
+            bikeImage.style.transform = 'none';
+          }
+        });
+
+        // 3. Web Audio Synthesis Engine sound Preview
+        let audioCtx = null;
+        let engineOsc = null;
+        let engineGain = null;
+        let engineFilter = null;
+        let isEngineRunning = false;
+        
+        const soundBtn = document.getElementById('btn-engine-sound');
+        const throttleSlider = document.getElementById('audio-throttle-range');
+        
+        soundBtn.addEventListener('click', () => {
+          if (!isEngineRunning) {
+            startEngine();
+          } else {
+            stopEngine();
+          }
+        });
+        
+        throttleSlider.addEventListener('input', (e) => {
+          if (engineOsc && isEngineRunning) {
+            const hz = parseFloat(e.target.value) / 100;
+            engineOsc.frequency.setValueAtTime(hz, audioCtx.currentTime);
+            engineFilter.frequency.setValueAtTime(hz * 4, audioCtx.currentTime);
+          }
+        });
+        
+        function startEngine() {
+          try {
+            audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            engineOsc = audioCtx.createOscillator();
+            engineGain = audioCtx.createGain();
+            engineFilter = audioCtx.createBiquadFilter();
+            
+            const displacement = parseFloat(bike.engine.split(' ')[0].replace(/,/g, '')) || 400;
+            
+            if (displacement <= 400) {
+              engineOsc.type = 'sawtooth';
+              engineOsc.frequency.setValueAtTime(15, audioCtx.currentTime);
+              engineFilter.type = 'lowpass';
+              engineFilter.frequency.setValueAtTime(60, audioCtx.currentTime);
+            } else if (displacement > 400 && displacement <= 1200) {
+              engineOsc.type = 'triangle';
+              engineOsc.frequency.setValueAtTime(25, audioCtx.currentTime);
+              engineFilter.type = 'lowpass';
+              engineFilter.frequency.setValueAtTime(120, audioCtx.currentTime);
+            } else {
+              engineOsc.type = 'sawtooth';
+              engineOsc.frequency.setValueAtTime(12, audioCtx.currentTime);
+              engineFilter.type = 'lowpass';
+              engineFilter.frequency.setValueAtTime(45, audioCtx.currentTime);
+            }
+            
+            engineOsc.connect(engineFilter);
+            engineFilter.connect(engineGain);
+            engineGain.connect(audioCtx.destination);
+            
+            engineGain.gain.setValueAtTime(0.0, audioCtx.currentTime);
+            engineGain.gain.linearRampToValueAtTime(0.35, audioCtx.currentTime + 0.2);
+            
+            engineOsc.start();
+            isEngineRunning = true;
+            soundBtn.textContent = 'Stop Engine';
+            soundBtn.style.background = '#e74c3c';
+            soundBtn.style.color = '#fff';
+            throttleSlider.removeAttribute('disabled');
+          } catch (err) {
+            console.error('Audio synthesis start failed:', err);
+          }
+        }
+        
+        function stopEngine() {
+          if (engineGain) {
+            engineGain.gain.linearRampToValueAtTime(0.0, audioCtx.currentTime + 0.3);
+            setTimeout(() => {
+              if (engineOsc) {
+                engineOsc.stop();
+                engineOsc.disconnect();
+              }
+              if (audioCtx) audioCtx.close();
+              isEngineRunning = false;
+              soundBtn.textContent = 'Start Engine';
+              soundBtn.style.background = 'var(--color-gold)';
+              soundBtn.style.color = '#000';
+              throttleSlider.setAttribute('disabled', 'true');
+            }, 300);
+          }
+        }
+
+        // Clean up audio context if navigating away
+        window.addEventListener('beforeunload', () => {
+          if (isEngineRunning) stopEngine();
+        });
+
+        // 4. AR view overlay triggers
+        const arBtn = document.getElementById('btn-ar-trigger');
+        arBtn.addEventListener('click', () => {
+          const arOverlay = document.createElement('div');
+          arOverlay.style.position = 'fixed';
+          arOverlay.style.top = '0';
+          arOverlay.style.left = '0';
+          arOverlay.style.width = '100vw';
+          arOverlay.style.height = '100vh';
+          arOverlay.style.background = '#000';
+          arOverlay.style.zIndex = '9999';
+          arOverlay.style.display = 'flex';
+          arOverlay.style.flexDirection = 'column';
+          arOverlay.style.justifyContent = 'center';
+          arOverlay.style.alignItems = 'center';
+          
+          const video = document.createElement('video');
+          video.style.position = 'absolute';
+          video.style.top = '0';
+          video.style.left = '0';
+          video.style.width = '100%';
+          video.style.height = '100%';
+          video.style.objectFit = 'cover';
+          video.setAttribute('autoplay', 'true');
+          video.setAttribute('playsinline', 'true');
+          arOverlay.appendChild(video);
+          
+          const bikeImg = document.createElement('img');
+          bikeImg.src = bike.img;
+          bikeImg.style.position = 'absolute';
+          bikeImg.style.bottom = '15%';
+          bikeImg.style.left = '50%';
+          bikeImg.style.transform = 'translateX(-50%)';
+          bikeImg.style.maxWidth = '75%';
+          bikeImg.style.filter = 'drop-shadow(0 20px 40px rgba(0,0,0,0.8))';
+          arOverlay.appendChild(bikeImg);
+          
+          const banner = document.createElement('div');
+          banner.style.position = 'absolute';
+          banner.style.top = '40px';
+          banner.style.background = 'rgba(0,0,0,0.7)';
+          banner.style.padding = '10px 20px';
+          banner.style.borderRadius = '20px';
+          banner.style.fontSize = '0.8rem';
+          banner.style.letterSpacing = '1px';
+          banner.style.textTransform = 'uppercase';
+          banner.style.color = 'var(--color-gold)';
+          banner.textContent = 'AR Concept: Scan ground to project';
+          arOverlay.appendChild(banner);
+          
+          const closeBtn = document.createElement('button');
+          closeBtn.style.position = 'absolute';
+          closeBtn.style.top = '40px';
+          closeBtn.style.right = '40px';
+          closeBtn.style.background = 'transparent';
+          closeBtn.style.border = '1px solid #fff';
+          closeBtn.style.color = '#fff';
+          closeBtn.style.borderRadius = '50%';
+          closeBtn.style.width = '40px';
+          closeBtn.style.height = '40px';
+          closeBtn.style.cursor = 'pointer';
+          closeBtn.innerHTML = '&times;';
+          arOverlay.appendChild(closeBtn);
+          
+          document.body.appendChild(arOverlay);
+          
+          if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+            navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' } })
+              .then(stream => {
+                video.srcObject = stream;
+              })
+              .catch(err => {
+                banner.textContent = 'Webcam Blocked. Displaying Mock Garage View';
+                video.style.display = 'none';
+                arOverlay.style.backgroundImage = 'radial-gradient(circle, rgba(13,13,15,0.7) 0%, #070708 90%), url("triumph_bonneville_bobber.png")';
+                arOverlay.style.backgroundSize = 'cover';
+                arOverlay.style.backgroundPosition = 'center';
+              });
+          } else {
+            banner.textContent = 'Webcam Unsupported. Displaying Mock Garage View';
+            video.style.display = 'none';
+            arOverlay.style.backgroundImage = 'radial-gradient(circle, rgba(13,13,15,0.7) 0%, #070708 90%), url("triumph_bonneville_bobber.png")';
+            arOverlay.style.backgroundSize = 'cover';
+            arOverlay.style.backgroundPosition = 'center';
+          }
+          
+          closeBtn.addEventListener('click', () => {
+            const stream = video.srcObject;
+            if (stream) {
+              const tracks = stream.getTracks();
+              tracks.forEach(track => track.stop());
+            }
+            arOverlay.remove();
+          });
+        });
+
+        // 5. Color Pick Swatches shifts underglow light
+        const detailsGlow = document.getElementById('details-glow');
+        const colorSwatches = document.querySelectorAll('.swatch');
+        
+        colorSwatches.forEach(swatch => {
+          swatch.addEventListener('click', () => {
+            colorSwatches.forEach(s => s.style.borderColor = 'transparent');
+            swatch.style.borderColor = '#fff';
+            
+            const colorKey = swatch.dataset.color;
+            if (colorKey === 'gold') {
+              detailsGlow.style.backgroundColor = 'var(--color-gold)';
+            } else if (colorKey === 'platinum') {
+              detailsGlow.style.backgroundColor = '#a8b2c1';
+            } else if (colorKey === 'titanium') {
+              detailsGlow.style.backgroundColor = '#5e636b';
+            }
+          });
+        });
+      }
+
+      // Modal helper hooks
+      function openModal(modal) {
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal(modal, form, successMsg) {
+        modal.classList.remove('active');
+        document.body.style.overflow = '';
+        setTimeout(() => {
+          if (form) {
+            form.reset();
+            form.classList.remove('hidden');
+          }
+          if (successMsg) successMsg.classList.remove('active');
+        }, 500);
+      }
+
+      // Global binds
+      document.querySelectorAll('#global-book-btn, .booking-trigger').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          openModal(bookingModal);
+        });
+      });
+
+      document.querySelectorAll('.enquiry-trigger').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.preventDefault();
+          openModal(enquiryModal);
+        });
+      });
+
+      closeBookingBtn.addEventListener('click', () => closeModal(bookingModal, bookingForm, bookingSuccessMsg));
+      closeEnquiryBtn.addEventListener('click', () => closeModal(enquiryModal, enquiryForm, enquirySuccessMsg));
+
+      window.addEventListener('click', (e) => {
+        if (e.target === bookingModal) closeModal(bookingModal, bookingForm, bookingSuccessMsg);
+        if (e.target === enquiryModal) closeModal(enquiryModal, enquiryForm, enquirySuccessMsg);
+      });
+
+      // Submit Form APIs
+      bookingForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          name: document.getElementById('book-name').value,
+          email: document.getElementById('book-email').value,
+          phone: document.getElementById('book-phone').value,
+          bike: document.getElementById('book-bike').value,
+          date: document.getElementById('book-date').value,
+          location: document.getElementById('book-location').value
+        };
+
+        try {
+          const response = await fetch('/api/book', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json();
+          if (result.success) {
+            bookingForm.classList.add('hidden');
+            bookingSuccessMsg.classList.add('active');
+            setTimeout(() => closeModal(bookingModal, bookingForm, bookingSuccessMsg), 3000);
+          } else {
+            alert(result.message);
+          }
+        } catch (err) {
+          alert('Network connection error.');
+        }
+      });
+
+      enquiryForm.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const payload = {
+          name: document.getElementById('enq-name').value,
+          email: document.getElementById('enq-email').value,
+          phone: document.getElementById('enq-phone').value,
+          bike: document.getElementById('enq-bike').value
+        };
+
+        try {
+          const response = await fetch('/api/enquire', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          const result = await response.json();
+          if (result.success) {
+            enquiryForm.classList.add('hidden');
+            enquirySuccessMsg.classList.add('active');
+            setTimeout(() => closeModal(enquiryModal, enquiryForm, enquirySuccessMsg), 3000);
+          } else {
+            alert(result.message);
+          }
+        } catch (err) {
+          alert('Network connection error.');
+        }
+      });
+
+      fetchBikeDetails();
+    });
+  </script>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <div class="mobile-bottom-nav">
+    <a href="index.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline></svg>
+      <span>Home</span>
+    </a>
+    <a href="motorcycles.html" class="mobile-nav-item active">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"></path><path d="M2 17l10 5 10-5"></path><path d="M2 12l10 5 10-5"></path></svg>
+      <span>Showroom</span>
+    </a>
+    <a href="quiz.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"></circle><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><line x1="12" y1="17" x2="12.01" y2="17"></line></svg>
+      <span>Matcher</span>
+    </a>
+    <a href="merchandise.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path><line x1="3" y1="6" x2="21" y2="6"></line><path d="M16 10a4 4 0 0 1-8 0"></path></svg>
+      <span>Gear</span>
+    </a>
+    <a href="login.html" class="mobile-nav-item">
+      <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+      <span>Console</span>
+    </a>
+  </div>
+
+  <script src="app-chatbot.js"></script>
+</body>
+</html>
